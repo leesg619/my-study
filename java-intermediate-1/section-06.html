@@ -82,7 +82,7 @@ LocalDateTime later = dt.plusDays(10); // dt는 그대로, later가 새 객체</
     <ul>
       <li>조회: <code>dt.get(ChronoField.YEAR)</code>처럼 <code>ChronoField</code>로 직접 조회하거나, <code>getYear()</code>/<code>getMonthValue()</code> 같은 편의 메서드를 쓴다. 편의 메서드가 없는 필드(예: 하루 중 몇 번째 분)는 <code>get(ChronoField.MINUTE_OF_DAY)</code>처럼 직접 지정.</li>
       <li>조작: <code>dt.plus(10, ChronoUnit.YEARS)</code>처럼 단위를 지정해서 더하거나, <code>Period</code>/<code>Duration</code> 객체를 만들어 <code>plus()</code>에 넘길 수도 있다. 당연히 불변이라 반환값을 받아야 한다.</li>
-      <li>타입이 지원하지 않는 필드를 조회하면 <code>UnsupportedFieldException</code>이 발생한다(예: <code>LocalDate</code>에서 초 단위 조회). 미리 <code>isSupported()</code>로 확인하면 예외를 피할 수 있다.</li>
+      <li>타입이 지원하지 않는 필드를 조회하면 <code>UnsupportedTemporalTypeException</code>이 발생한다(예: <code>LocalDate</code>에서 초 단위 조회). 미리 <code>isSupported()</code>로 확인하면 예외를 피할 수 있다.</li>
       <li><code>with(ChronoField.YEAR, 2020)</code>: 특정 필드 하나만 바꾼 새 객체를 만든다 ("커피 with 시럽"처럼 기존 것에 하나를 얹는 느낌).</li>
       <li>복잡한 계산(다음 주 금요일, 이번 달 마지막 일요일 등)은 직접 로직을 짜지 말고 <strong><code>TemporalAdjusters</code></strong>를 쓴다 — <code>dt.with(TemporalAdjusters.next(DayOfWeek.FRIDAY))</code>, <code>dt.with(TemporalAdjusters.lastInMonth(DayOfWeek.SUNDAY))</code>.</li>
     </ul>

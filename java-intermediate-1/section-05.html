@@ -19,7 +19,7 @@
 
     <h2>문자열의 타입 안전성 문제</h2>
     <ul>
-      <li>회원 등급(BASIC/GOLD/DIAMOND)을 <code>String</code>으로 받아 <code>if-else</code>로 할인율을 분기하는 코드는 오타("Gold"→"gold"), 존재하지 않는 값("VIP") 같은 실수를 컴파일러가 잡아주지 못한다 — 전부 런타임에야 드러난다.</li>
+      <li>회원 등급(BASIC/GOLD/DIAMOND)을 <code>String</code>으로 받아 <code>if-else</code>로 할인율을 분기하는 코드는 오타("DIAMONDD"), 소문자 입력("gold"), 존재하지 않는 값("VIP") 같은 실수를 컴파일러가 잡아주지 못한다 — 전부 런타임에야 드러난다.</li>
       <li><code>static final</code> 문자열 상수(<code>StringGrade.GOLD</code> 등)를 만들어도 근본 해결은 아니다. 매개변수 타입이 여전히 <code>String</code>이라, 상수를 안 쓰고 아무 문자열이나 직접 넣는 것 자체를 막을 방법이 없다.</li>
       <li>→ 문제의 본질은 "매개변수를 <code>String</code>으로 받았다"는 설계 자체에 있다. <code>String</code> 대신 <strong>그 타입만이 가질 수 있는 값들을 언어 차원에서 제한</strong>해야 근본적으로 해결된다.</li>
     </ul>
@@ -65,9 +65,9 @@
 
     <h2>리팩토링으로 보는 Enum의 진짜 가치</h2>
     <ul>
-      <li><strong>1단계</strong>: 할인율 계산 로직이 <code>DiscountService</code>의 <code>if-else</code>에 흩어져 있던 것을, <code>Grade</code>(또는 <code>ClassGrade</code>) 안에 <code>discountPercent</code> 필드 + 생성자로 옮긴다. <code>Grade.BASIC(10)</code>처럼 상수 선언 시 생성자를 호출하는 문법을 쓴다.</li>
+      <li><strong>1단계</strong>: <code>DiscountService</code>의 <code>if-else</code>로 정하던 할인율을, 먼저 직접 만든 <code>ClassGrade</code> 안에 <code>discountPercent</code> 필드 + 생성자 + <code>getDiscountPercent()</code>로 옮긴다 → <code>if-else</code>가 사라진다.</li>
       <li>주의: 열거형 안에 필드·생성자·메서드가 들어가면, 상수 나열이 끝나는 지점에 <strong>세미콜론</strong>을 반드시 붙여야 한다.</li>
-      <li><strong>2단계</strong>: <code>Grade</code>에 <code>getDiscountPercent()</code> 메서드를 추가해서 외부(<code>DiscountService</code>)가 필드를 직접 들여다보지 않고 메서드로 값을 얻게 한다.</li>
+      <li><strong>2단계</strong>: 같은 리팩토링을 열거형 <code>Grade</code>에 적용한다. <code>BASIC(10)</code>처럼 상수 뒤 괄호로 생성자에 값을 넘긴다.</li>
       <li><strong>3단계</strong>: 아예 할인 <em>금액 계산</em> 로직(가격 × 할인율)까지 <code>Grade</code> 내부의 <code>discount(price)</code> 메서드로 옮기면, <code>DiscountService</code> 클래스 자체가 필요 없어진다 — 캡슐화 관점에서 "자기 데이터로 하는 계산은 자기가 갖는다"는 원칙에 부합.</li>
       <li>여러 등급의 할인율을 출력할 때 등급 하나하나를 나열하는 대신 <code>Grade.values()</code>로 반복문을 돌리면, 새 등급이 추가돼도 출력 코드를 고칠 필요가 없다.</li>
     </ul>

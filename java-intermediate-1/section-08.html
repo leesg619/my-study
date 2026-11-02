@@ -33,8 +33,9 @@
     </ul>
     <pre><code>Printer process(int paramVar) {
     int localVar = 10;
-    class LocalPrinter {
-        void print() {
+    class LocalPrinter implements Printer {
+        @Override
+        public void print() {
             System.out.println(paramVar + localVar); // 캡처된 사본을 사용
         }
     }
@@ -66,13 +67,14 @@
     <ul>
       <li>중복 제거·재사용성 향상의 핵심 원리: <strong>변하지 않는 부분</strong>(예: "프로그램 시작"/"프로그램 종료" 출력)은 그대로 두고, <strong>변하는 부분</strong>(예: 실제 출력할 문자열)만 외부에서 전달받게 만든다.</li>
       <li>변하는 게 단순 데이터(문자열, 숫자)라면 매개변수로 충분히 해결된다.</li>
-      <li>그런데 변하는 게 <strong>코드 조각(로직 자체)</strong>이라면? 메서드 자체를 값처럼 전달할 방법이 자바 8 이전엔 없었다 — 그래서 "그 로직을 담은 메서드를 가진 인스턴스"를 대신 전달한다. 인터페이스(예: <code>Processor</code>, <code>run()</code>)를 하나 만들고, 구현체를 매개변수로 넘겨서 <code>run()</code>을 호출하게 하는 방식 — 이게 바로 다형성을 이용한 "코드 조각 전달"이다.</li>
+      <li>그런데 변하는 게 <strong>코드 조각(로직 자체)</strong>이라면? 메서드 자체를 값처럼 전달할 방법이 자바 8 이전엔 없었다 — 그래서 "그 로직을 담은 메서드를 가진 인스턴스"를 대신 전달한다. 인터페이스(예: <code>Process</code>, <code>run()</code>)를 하나 만들고, 구현체를 매개변수로 넘겨서 <code>run()</code>을 호출하게 하는 방식 — 이게 바로 다형성을 이용한 "코드 조각 전달"이다.</li>
       <li>이 구현체를 익명 클래스로 그 자리에서 바로 만들어 넘기면, 별도 클래스 파일이나 변수 선언 없이 코드가 한결 간결해진다.</li>
     </ul>
-    <pre><code>hello(new Processor() {
+    <pre><code>hello(new Process() {
     @Override
     public void run() {
-        System.out.println("주사위: " + (int) (Math.random() * 6 + 1));
+        int randomValue = new Random().nextInt(6) + 1;
+        System.out.println("주사위 = " + randomValue);
     }
 });</code></pre>
 
@@ -86,7 +88,7 @@
     <h2>정리</h2>
     <ul>
       <li>중첩 클래스의 갈래: 정적 중첩 클래스(바깥 인스턴스와 무관) / 내부 클래스(바깥 인스턴스에 소속) → 내부 클래스 중에서도 코드 블록 안에 있으면 지역 클래스, 이름이 없으면 익명 클래스.</li>
-      <li>지역 클래스·익명 클래스가 지역 변수에 접근할 수 있는 건 <strong>지역 변수 캡처</strong> 덕분 — 접근 시점에 값을 복사해서 인스턴스 안에 저장해두기 때문에 원본 지역 변수가 사라져도 문제없다.</li>
+      <li>지역 클래스·익명 클래스가 지역 변수에 접근할 수 있는 건 <strong>지역 변수 캡처</strong> 덕분 — 인스턴스를 생성하는 시점에 값을 복사해서 인스턴스 안에 저장해두기 때문에 원본 지역 변수가 사라져도 문제없다.</li>
       <li>캡처된 지역 변수가 <code>final</code>/사실상 final이어야 하는 이유는 스택 원본과 캡처된 사본 사이의 동기화 문제·사이드 이펙트를 원천 차단하기 위함이다.</li>
       <li>익명 클래스는 "이름 없이 선언+생성을 한 번에" 처리하는 지역 클래스 — 일회성 구현체를 그 자리에서 바로 만들 때 유용하다.</li>
       <li>코드 조각을 값처럼 전달하고 싶을 때, 자바 8 이전엔 익명 클래스, 이후엔 람다가 더 간결한 선택지가 됐다 — 다만 멤버 변수(상태)가 필요하면 여전히 익명 클래스를 쓴다.</li>

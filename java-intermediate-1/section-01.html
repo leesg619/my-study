@@ -81,7 +81,7 @@ if (obj instanceof Dog) {
 
     <h2>Object와 OCP (개방-폐쇄 원칙)</h2>
     <ul>
-      <li><code>Object</code>·<code>toString()</code>이 없다면: <code>Car</code>는 <code>carInfo()</code>, <code>Dog</code>는 <code>info()</code>처럼 클래스마다 제각각인 메서드가 생기고, 출력 담당 클래스는 각 클래스에 맞춰 분기해야 함 → 새 클래스 추가마다 수정 필요 (OCP 위반).</li>
+      <li><code>Object</code>·<code>toString()</code>이 없다면: <code>Car</code>는 <code>carInfo()</code>, <code>Dog</code>는 <code>dogInfo()</code>처럼 클래스마다 제각각인 메서드가 생기고, 출력 담당 클래스는 각 클래스에 맞춰 분기해야 함 → 새 클래스 추가마다 수정 필요 (OCP 위반).</li>
       <li><code>Object</code> 타입으로 매개변수를 받고 각 클래스가 <code>toString()</code>을 오버라이딩하게 하면, 출력 담당 클래스는 구체 클래스(<code>Car</code>, <code>Dog</code>)가 아니라 추상적인 <code>Object</code>에만 의존하게 됨.</li>
       <li>여기서 "추상적"이란 추상 클래스·인터페이스만이 아니라, <code>Animal</code>과 <code>Dog</code>·<code>Cat</code>의 관계처럼 "더 상위 개념"이라는 뜻으로 넓게 이해.</li>
       <li>결과: 새 클래스를 추가하고 그 클래스의 <code>toString()</code>만 채우면 되고, 출력 담당 코드는 손댈 필요 없음 — <strong>확장에는 열려 있고 변경에는 닫혀 있는</strong> OCP.</li>

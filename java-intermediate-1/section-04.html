@@ -50,7 +50,7 @@
       <li><code>Class</code> 객체를 얻는 3가지 방법: <code>String.class</code>(타입으로 직접), <code>instance.getClass()</code>(인스턴스로부터), <code>Class.forName("패키지.클래스명")</code>(문자열로 — <code>ClassNotFoundException</code> 체크 예외가 있어서 <code>throws</code> 처리 필요).</li>
       <li>주요 기능: <code>getDeclaredFields()</code>(필드 조회), <code>getDeclaredMethods()</code>(메서드 조회), <code>getSuperclass()</code>(상위 클래스), <code>getInterfaces()</code>(구현 인터페이스).</li>
       <li><code>getDeclaredConstructor().newInstance()</code>로 <code>Class</code> 메타 정보만 가지고 동적으로 인스턴스를 생성할 수도 있다 — 이런 식으로 메타 정보를 활용해 메서드 호출·인스턴스 생성까지 하는 기술을 <strong>Reflection</strong>이라 부른다.</li>
-      <li>참고로 <code>Class</code>는 자바 예약어라 변수명으로 못 쓴다 — 관례상 <code>clazz</code>라고 쓴다.</li>
+      <li>참고로 소문자 <code>class</code>는 자바 예약어라 변수명으로 못 쓴다 — 관례상 <code>clazz</code>라고 쓴다.</li>
       <li>Reflection은 최신 프레임워크 내부에서 많이 쓰이지만, 지금 단계에서는 "<code>Class</code>라는 게 있고 메타 정보를 다룬다" 정도만 알아둬도 충분하다.</li>
     </ul>
 

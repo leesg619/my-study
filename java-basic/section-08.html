@@ -28,20 +28,20 @@
     <h2>static final — 상수</h2>
     <ul>
       <li>필드를 선언과 동시에 초기화하는 <code>final</code>은 사실 인스턴스마다 <strong>같은 값을 중복해서</strong> 들고 있는 셈이라 메모리 낭비다 — 이럴 때 <code>static</code>까지 함께 붙이면, 그 값이 <strong>메서드 영역의 static 영역에 딱 하나만</strong> 존재하고 모든 인스턴스가 공유한다.</li>
-      <li>이렇게 <code>static final</code>로 선언한 변경 불가능한 값을 <strong>상수(constant)</strong>라 부른다. 관례상 <strong>모두 대문자 + 단어는 언더스코어로 구분</strong>(<code>MAX_USER</code>)해서 이름 짓는다 — 일반 변수의 카멜케이스와 구분해 "이건 상수구나"를 한눈에 알아보게 하기 위함.</li>
-      <li>상수는 기능이 아니라 <strong>고정된 값 자체</strong>를 쓰는 게 목적이라, <code>final</code>이 이미 변경을 막아주므로 <code>public</code>으로 필드를 직접 노출해도 캡슐화가 깨지는 문제가 생기지 않는다(<code>Constants.PI</code>처럼 클래스명으로 바로 접근).</li>
+      <li>이렇게 <code>static final</code>로 선언한 변경 불가능한 값을 <strong>상수(constant)</strong>라 부른다. 관례상 <strong>모두 대문자 + 단어는 언더스코어로 구분</strong>(<code>MAX_USERS</code>)해서 이름 짓는다 — 일반 변수의 카멜케이스와 구분해 "이건 상수구나"를 한눈에 알아보게 하기 위함.</li>
+      <li>상수는 기능이 아니라 <strong>고정된 값 자체</strong>를 쓰는 게 목적이라, <code>final</code>이 이미 변경을 막아주므로 <code>public</code>으로 필드를 직접 노출해도 캡슐화가 깨지는 문제가 생기지 않는다(<code>Constant.PI</code>처럼 클래스명으로 바로 접근).</li>
     </ul>
-    <pre><code>class Constants {
-    public static final double PI = 3.14159;
-    public static final int MAX_USER = 1000;
+    <pre><code>class Constant {
+    public static final double PI = 3.14;
+    public static final int MAX_USERS = 1000;
 }
 
-Constants.MAX_USER // 클래스명으로 직접 접근</code></pre>
+Constant.MAX_USERS // 클래스명으로 직접 접근</code></pre>
 
     <h2>매직 넘버 문제</h2>
     <ul>
       <li>코드 여기저기에 <code>1000</code>, <code>3.14</code> 같은 숫자가 그냥 박혀 있으면("매직 넘버") 그 숫자가 무슨 의미인지 코드만 보고는 알기 어렵고, 값을 바꿔야 할 때 모든 사용처를 찾아 일일이 고쳐야 한다.</li>
-      <li>상수로 뽑아내면(<code>MAX_USER</code>) 이름 자체가 의미를 설명해주고, <strong>값을 바꿀 때도 상수 선언부 한 곳만 고치면 프로그램 전체에 일관되게 반영</strong>된다 — 상수의 "중앙 관리" 장점.</li>
+      <li>상수로 뽑아내면(<code>MAX_USERS</code>) 이름 자체가 의미를 설명해주고, <strong>값을 바꿀 때도 상수 선언부 한 곳만 고치면 프로그램 전체에 일관되게 반영</strong>된다 — 상수의 "중앙 관리" 장점.</li>
     </ul>
 
     <h2>final과 참조형 변수 — 헷갈리기 쉬운 지점</h2>

@@ -60,14 +60,15 @@ static void changeReference(Data data) {
       <li><strong><code>initStudent(Student s, ...)</code></strong>: 참조값을 받아 멤버 변수 값을 채운다 — 메서드 내부에서 <code>s.name = ...</code>처럼 값을 대입하면, 같은 인스턴스를 가리키는 호출자 쪽 변수에도 그대로 반영된다.</li>
       <li><strong><code>createStudent(...)</code></strong>: 아예 메서드 안에서 <code>new</code>로 객체를 만들고 값을 채운 뒤, 그 참조값을 <code>return</code>으로 돌려준다 — 객체 생성과 초기화를 한 줄 호출로 압축하는 패턴.</li>
     </ul>
-    <pre><code>static Student createStudent(String name, int age) {
+    <pre><code>static Student createStudent(String name, int age, int grade) {
     Student s = new Student();
     s.name = name;
     s.age = age;
+    s.grade = grade;
     return s; // 참조값 반환
 }
 
-Student student1 = createStudent("김영한", 20);</code></pre>
+Student student1 = createStudent("학생1", 15, 90);</code></pre>
 
     <h2>변수와 초기화 — 멤버 변수 vs 지역 변수</h2>
     <ul>

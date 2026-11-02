@@ -35,7 +35,7 @@
     <ul>
       <li><code>method1</code> 안에서 <code>Data data1 = new Data();</code>를 하면, <strong>인스턴스 자체는 힙</strong>에 생기고, 그 <strong>참조값은 스택 프레임의 지역 변수(<code>data1</code>)</strong>에 저장된다.</li>
       <li>이 <code>data1</code>을 <code>method2(data1)</code>처럼 넘기면, <code>method2</code>의 매개변수(<code>data2</code>)도 같은 참조값을 복사받아 <strong>같은 힙 객체를 함께 가리키게</strong> 된다.</li>
-      <li><code>method1</code>이 끝나 <code>data1</code>이 스택에서 사라지고, 그 인스턴스를 가리키는 다른 변수도 전혀 없다면 — 힙에 남은 그 객체는 아무도 찾아갈 수 없는 미아가 된다. 자바는 이런 객체를 <strong>가비지 컬렉션(GC)</strong>으로 자동 회수한다(수동 해제가 없던 C 계열 언어와 대비되는 지점).</li>
+      <li><code>method1</code>이 끝나 <code>data1</code>이 스택에서 사라지고, 그 인스턴스를 가리키는 다른 변수도 전혀 없다면 — 힙에 남은 그 객체는 아무도 찾아갈 수 없는 미아가 된다. 자바는 이런 객체를 <strong>가비지 컬렉션(GC)</strong>으로 자동 회수한다(개발자가 직접 메모리를 해제해야 했던 C 같은 언어와 대비되는 지점).</li>
     </ul>
 
     <h2>static 변수가 필요한 이유 — 객체 수 세기 실패담</h2>
@@ -50,38 +50,38 @@
       <li>멤버 변수 앞에 <code>static</code>을 붙이면, 그 변수는 <strong>인스턴스(힙)가 아니라 메서드 영역의 static 영역에</strong> 단 하나만 생성된다. "붕어빵 틀이 직접 관리하는 변수"인 셈 — 붕어빵(인스턴스)이 몇 개든 틀은 하나이므로 static 변수도 하나다.</li>
       <li>접근은 <strong>클래스 이름을 통해</strong> 하는 것이 원칙(<code>ClassName.count</code>). 같은 클래스 안에서는 클래스 이름을 생략하고 변수 이름만 써도 된다("내 것이니까 생략 가능").</li>
       <li>인스턴스를 통해서(<code>instance.count</code>) 접근하는 것도 문법적으로는 가능하지만 <strong>권장되지 않는다</strong> — 마치 인스턴스마다 다른 값을 가지는 것처럼 오해를 부르기 때문에, IDE도 경고를 띄운다. 항상 클래스 이름으로 접근하는 습관이 좋다.</li>
-      <li>변수의 생명주기 정리: <strong>지역 변수</strong>(스택, 메서드 종료 시 소멸) &lt; <strong>인스턴스 변수</strong>(힙, GC 전까지) &lt; <strong>static(클래스) 변수</strong>(메서드 영역, 프로그램 시작 시 생겨 JVM 종료까지 유지) — static이 "정적"이라 불리는 이유가 바로 이 변하지 않는 생명주기다.</li>
+      <li>변수의 생명주기 정리: <strong>지역 변수</strong>(스택, 메서드 종료 시 소멸) &lt; <strong>인스턴스 변수</strong>(힙, GC 전까지) &lt; <strong>static(클래스) 변수</strong>(메서드 영역, 클래스가 JVM에 로딩될 때 생겨 JVM 종료까지 유지) — static이 "정적"이라 불리는 이유가 바로 이 변하지 않는 생명주기다.</li>
     </ul>
-    <pre><code>class Data1 {
+    <pre><code>class Data3 {
     String name;
     static int count; // 클래스에 딱 하나 — 모든 인스턴스가 공유
 
-    Data1(String name) {
+    Data3(String name) {
         this.name = name;
-        count++; // Data1.count와 동일
+        count++; // Data3.count와 동일
     }
 }
 
-new Data1("a");
-new Data1("b");
-System.out.println(Data1.count); // 2</code></pre>
+new Data3("A");
+new Data3("B");
+System.out.println(Data3.count); // 2</code></pre>
 
     <h2>static 메서드</h2>
     <ul>
-      <li>멤버 변수 없이 매개변수만으로 계산하고 결과를 돌려주는 유틸리티성 메서드(예: 문자열을 꾸며주는 <code>decorate()</code>)라면, 굳이 매번 인스턴스를 만들 이유가 없다 — 이럴 때 메서드에 <code>static</code>을 붙이면 <strong>클래스 자체에 소속</strong>되어 인스턴스 생성 없이 <code>ClassName.method()</code>로 바로 호출할 수 있다.</li>
+      <li>멤버 변수 없이 매개변수만으로 계산하고 결과를 돌려주는 유틸리티성 메서드(예: 문자열을 꾸며주는 <code>deco()</code>)라면, 굳이 매번 인스턴스를 만들 이유가 없다 — 이럴 때 메서드에 <code>static</code>을 붙이면 <strong>클래스 자체에 소속</strong>되어 인스턴스 생성 없이 <code>ClassName.method()</code>로 바로 호출할 수 있다.</li>
       <li><strong>static 메서드는 static 멤버(static 변수·static 메서드)만 호출할 수 있다</strong> — 인스턴스 변수나 인스턴스 메서드는 호출할 수 없다. static 메서드는 "어떤 인스턴스에 대해" 실행되는 게 아니므로 애초에 참조할 인스턴스가 없기 때문이다(단, 인스턴스 참조값을 매개변수로 직접 전달받으면 그 참조를 통해 접근하는 것은 가능하다).</li>
       <li>반대로 <strong>인스턴스 메서드는 인스턴스 멤버와 static 멤버 모두에</strong> 접근할 수 있다 — 인스턴스는 자기 필드는 물론, 클래스 이름을 통해 static 멤버도 찾아갈 수 있기 때문.</li>
       <li>static 메서드도 인스턴스를 통해 호출하는 문법이 가능하긴 하지만 마찬가지로 <strong>클래스 이름으로 호출하는 것이 명확하고 권장</strong>된다.</li>
       <li><code>import static</code>을 쓰면 클래스 이름조차 생략하고 메서드/변수 이름만으로 쓸 수 있다.</li>
-      <li><code>public static void main(String[] args)</code>이 정적 메서드인 이유가 여기서 설명된다 — 프로그램 시작 시점엔 아직 아무 인스턴스도 없으므로, 객체 생성 없이 바로 실행 가능한 static이어야만 프로그램의 진입점이 될 수 있다. 같은 이유로 <code>main</code>에서 직접 호출하는 다른 메서드도 static이어야 한다.</li>
+      <li><code>public static void main(String[] args)</code>이 정적 메서드인 이유가 여기서 설명된다 — 프로그램 시작 시점엔 아직 아무 인스턴스도 없으므로, 객체 생성 없이 바로 실행 가능한 static이어야만 프로그램의 진입점이 될 수 있다. 같은 이유로 <code>main</code>이 같은 클래스 안에서 바로 호출하는 메서드도 static이어야 한다.</li>
     </ul>
-    <pre><code>class DecoUtil {
-    static String decorate(String value) { // 인스턴스 상태 불필요 -> static
-        return "*" + value + "*";
+    <pre><code>class DecoUtil2 {
+    static String deco(String str) { // 인스턴스 상태 불필요 -> static
+        return "*" + str + "*";
     }
 }
 
-DecoUtil.decorate("hi"); // 객체 생성 없이 바로 호출</code></pre>
+DecoUtil2.deco("hello java"); // 객체 생성 없이 바로 호출</code></pre>
 
     <h2>정리</h2>
     <ul>

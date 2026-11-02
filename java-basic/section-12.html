@@ -40,7 +40,7 @@
     <h2>역할과 구현을 분리했을 때 — Car 인터페이스</h2>
     <ul>
       <li><code>Car</code> 인터페이스를 정의하고(<code>startEngine()</code>, <code>offEngine()</code>, <code>pressAccelerator()</code>), <code>K3Car</code>·<code>Model3Car</code>가 이를 구현한다.</li>
-      <li><code>Driver</code>는 이제 <strong><code>Car</code> 타입</strong>의 멤버 변수 하나만 가진다. <code>setCar(Car car)</code>로 어떤 구현체든 주입받고, <code>driveCar()</code> 안에서는 <code>Car</code> 인터페이스에 정의된 메서드만 호출한다 — <code>Driver</code>는 <strong>K3Car·Model3Car라는 이름 자체를 전혀 모른다</strong>.</li>
+      <li><code>Driver</code>는 이제 <strong><code>Car</code> 타입</strong>의 멤버 변수 하나만 가진다. <code>setCar(Car car)</code>로 어떤 구현체든 주입받고, <code>drive()</code> 안에서는 <code>Car</code> 인터페이스에 정의된 메서드만 호출한다 — <code>Driver</code>는 <strong>K3Car·Model3Car라는 이름 자체를 전혀 모른다</strong>.</li>
       <li><code>setCar(new K3Car())</code>로 운전하다가 <code>setCar(new Model3Car())</code>로 바꿔도 <strong><code>Driver</code>의 코드는 단 한 줄도 바뀌지 않는다</strong> — "부모(<code>Car</code>)는 자식(<code>K3Car</code>, <code>Model3Car</code>)을 담을 수 있다"는 다형적 참조와, 실제 호출 시 오버라이딩된 구현체의 메서드가 실행된다는 메서드 오버라이딩이 합쳐져 이 유연함을 만든다.</li>
     </ul>
     <pre><code>interface Car {
@@ -51,7 +51,7 @@
 class Driver {
     private Car car; // 구체 타입이 아니라 역할(인터페이스)만 안다
     void setCar(Car car) { this.car = car; }
-    void driveCar() {
+    void drive() {
         car.startEngine();
         car.pressAccelerator();
         car.offEngine();

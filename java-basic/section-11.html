@@ -30,11 +30,17 @@
       <li><code>void soundAnimal(Animal animal) { animal.sound(); }</code> 하나만 있으면 충분하다 — <code>Dog</code>·<code>Cat</code>·<code>Cow</code> 인스턴스 모두 <code>Animal</code> 타입으로 업캐스팅되어 이 메서드에 전달될 수 있고(다형적 참조), <code>animal.sound()</code>는 <strong>실제로 넘어온 인스턴스에서 오버라이딩된 메서드</strong>가 실행된다(메서드 오버라이딩) — 섹션 10에서 배운 두 조각이 여기서 실전으로 합쳐진다.</li>
       <li>새 동물(<code>Duck</code>)을 <code>Animal</code>의 자식으로 추가하고 <code>sound()</code>만 오버라이딩하면, <code>soundAnimal()</code> 메서드는 <strong>단 한 줄도 고치지 않고</strong> <code>Duck</code>까지 그대로 처리한다.</li>
     </ul>
-    <pre><code>abstract class Animal {
-    abstract void sound();
+    <pre><code>class Animal {
+    void sound() { System.out.println("동물 울음 소리"); }
 }
-class Dog extends Animal { void sound() { System.out.println("멍멍"); } }
-class Cat extends Animal { void sound() { System.out.println("야옹"); } }
+class Dog extends Animal {
+    @Override
+    void sound() { System.out.println("멍멍"); }
+}
+class Cat extends Animal {
+    @Override
+    void sound() { System.out.println("냐옹"); }
+}
 
 static void soundAnimal(Animal animal) {
     animal.sound(); // 실제 인스턴스의 오버라이딩된 메서드가 실행
@@ -43,7 +49,7 @@ static void soundAnimal(Animal animal) {
     <h2>배열과 반복문으로 더 다듬기</h2>
     <ul>
       <li><code>Animal[] animals = {dog, cat, cow};</code>처럼 <strong>부모 타입 배열</strong>에 서로 다른 자식 인스턴스를 함께 담고, <code>for (Animal a : animals) a.sound();</code>로 한 번에 순회할 수 있다.</li>
-      <li>반복되는 순회 로직을 <code>soundAnimal(Animal[] animals)</code> 메서드로 추출(<strong>Extract Method</strong>)하면, 배열 순회 코드 자체가 재사용 가능한 하나의 도구가 된다.</li>
+      <li>반복문 안의 출력 로직을 <code>soundAnimal(Animal animal)</code> 메서드로 추출(<strong>Extract Method</strong>)하면, 새 동물이 추가되어도 이 메서드는 그대로 재사용할 수 있다.</li>
       <li><strong>좋은 코드의 기준: 새 기능을 추가할 때 변경 범위가 최소화되는 코드</strong>. 다형성 이전엔 새 동물마다 출력 로직까지 건드려야 했지만(코드 여기저기를 고쳐야 하는 "샷건 효과"), 다형성 이후엔 배열에 인스턴스 하나 추가하는 것으로 끝난다.</li>
     </ul>
 
@@ -65,7 +71,7 @@ static void soundAnimal(Animal animal) {
       <li><strong>모든 메서드가 추상 메서드</strong>인 추상 클래스를 <strong>순수 추상 클래스</strong>라 부른다 — 부모로서 물려줄 실제 기능은 하나도 없고, 오직 "자식이 지켜야 할 규격"만 제공하는 껍데기 역할이다. USB 규격처럼, "이 모양대로 만들어야 한다"는 약속만 강제한다.</li>
       <li>자바는 이 순수 추상 클래스를 더 편하게 쓰도록 <strong><code>interface</code></strong> 키워드를 제공한다. 인터페이스의 메서드는 기본적으로 <code>public abstract</code>가 생략된 것이고, 필드는 자동으로 <code>public static final</code>(상수)이 된다.</li>
       <li>부모의 기능을 물려받는 것을 <strong>상속(extends)</strong>이라 부르는 반면, 인터페이스는 물려줄 기능이 없고 자식이 전부 채워 넣어야 하므로 <strong>구현(implements)</strong>이라 부른다 — 용어만 다를 뿐 자바 내부적으로는 클래스 파일로 컴파일되는 방식이 동일하다.</li>
-      <li>인터페이스가 존재하는 진짜 이유는 <strong>제약</strong>이다 — 순수 추상 클래스는 이론상 실행 가능한 일반 메서드를 섞어 넣을 수도 있어 실수의 여지가 있지만, 인터페이스는 (Java 8의 default/private 메서드 같은 특수한 경우를 빼면) 오직 추상 메서드만 허용해 그 여지를 원천 차단한다.</li>
+      <li>인터페이스가 존재하는 진짜 이유는 <strong>제약</strong>이다 — 순수 추상 클래스는 이론상 실행 가능한 일반 메서드를 섞어 넣을 수도 있어 실수의 여지가 있지만, 인터페이스는 (자바 8의 default 메서드, 자바 9의 private 메서드 같은 특수한 경우를 빼면) 오직 추상 메서드만 허용해 그 여지를 원천 차단한다.</li>
     </ul>
 
     <h2>인터페이스의 다중 구현</h2>

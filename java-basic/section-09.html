@@ -54,7 +54,7 @@ class ElectricCar extends Car {
     <ul>
       <li>부모의 기능이 마음에 안 들 때, 자식 클래스에서 <strong>같은 시그니처의 메서드를 다시 정의</strong>해 덮어쓸 수 있다 — 이것이 <strong>오버라이딩</strong>. 매개변수만 다르게 여러 메서드를 만드는 <strong>오버로딩</strong>과는 완전히 다른 개념이니 혼동하지 말 것.</li>
       <li><strong><code>@Override</code></strong> 애노테이션을 붙이는 습관이 중요하다 — 메서드 이름을 잘못 적는 등 실수로 오버라이딩이 안 됐을 때, <code>@Override</code>가 있으면 컴파일러가 즉시 오류로 잡아준다. 없으면 그냥 새로운 메서드가 하나 추가된 것으로 조용히 넘어가 버그가 숨는다.</li>
-      <li>오버라이딩 조건: 메서드 이름·매개변수(타입/순서/개수)·반환 타입이 같아야 하고, <strong>접근 제어자는 부모보다 더 좁아질 수 없다</strong>(넓히는 건 가능). 예외도 부모보다 더 많이 선언할 수 없다.</li>
+      <li>오버라이딩 조건: 메서드 이름·매개변수(타입/순서/개수)·반환 타입이 같아야 하고(반환 타입은 하위 클래스 타입이어도 된다), <strong>접근 제어자는 부모보다 더 좁아질 수 없다</strong>(넓히는 건 가능). 체크 예외도 부모보다 더 많이 <code>throws</code>로 선언할 수 없다.</li>
       <li><strong>오버라이딩이 불가능한 경우</strong>: <code>static</code>(클래스 소속이라 인스턴스 다형성과 무관), <code>final</code>(애초에 재정의 금지가 목적), <code>private</code>(자식이 접근조차 못 함), 생성자(이름이 클래스명이라 상속 개념 자체가 적용 안 됨).</li>
       <li>메서드 호출 시에도 앞서 배운 "호출 타입에서 먼저 찾는다" 원칙이 그대로 적용된다 — 자식에 오버라이딩된 메서드가 있으면 부모까지 갈 필요 없이 거기서 멈춘다.</li>
     </ul>
@@ -81,13 +81,13 @@ class ElectricCar extends Car {
     <h2>super — 생성자 호출</h2>
     <ul>
       <li>상속 관계에서 인스턴스를 만들면 부모와 자식이 메모리에 함께 생긴다고 했다 — 그 말은 <strong>부모의 생성자도 반드시 호출되어야</strong> 한다는 뜻이다. 자식 생성자는 자기 로직을 실행하기 전에 반드시 부모 생성자를 먼저 호출해야 하며, 이를 위한 게 <code>super(...)</code>다.</li>
-      <li>부모에 <strong>매개변수 없는 기본 생성자만 있다면</strong> <code>super()</code> 호출은 생략해도 된다 — 자바 컴파일러가 자식 생성자 첫 줄에 자동으로 <code>super()</code>를 끼워 넣어주기 때문. 반대로 부모에 <strong>매개변수 있는 생성자만 있고</strong> 기본 생성자가 없다면, 자식은 반드시 <code>super(값)</code>을 명시적으로 호출해야 한다.</li>
+      <li>호출할 부모 생성자가 <strong>매개변수 없는 기본 생성자라면</strong> <code>super()</code> 호출은 생략해도 된다 — 자바 컴파일러가 자식 생성자 첫 줄에 자동으로 <code>super()</code>를 끼워 넣어주기 때문. 반대로 부모에 <strong>매개변수 있는 생성자만 있고</strong> 기본 생성자가 없다면, 자식은 반드시 <code>super(값)</code>을 명시적으로 호출해야 한다.</li>
       <li>생성자 실행 순서는 <strong>항상 최상위 부모부터 시작해서 자식 쪽으로 내려온다</strong> — 자식이 부모의 데이터를 활용할 수 있으려면 부모가 먼저 초기화되어 있어야 하기 때문에 합리적인 순서다.</li>
       <li><code>this(...)</code>로 같은 클래스의 다른 생성자를 호출하더라도, 그 체인의 끝에서는 결국 <strong><code>super()</code>가 반드시 한 번은 호출되어야</strong> 한다 — 생성자의 첫 줄은 언제나 <code>this(...)</code> 또는 <code>super(...)</code> 둘 중 하나(혹은 생략된 암묵적 <code>super()</code>)다.</li>
     </ul>
-    <pre><code>class ClassB extends ClassA {
-    ClassB(int value) {
-        super(value); // 부모 생성자 먼저 호출 — 반드시 첫 줄
+    <pre><code>class ClassC extends ClassB { // ClassB에는 기본 생성자가 없다
+    ClassC() {
+        super(10, 20); // 부모 생성자 먼저 호출 — 반드시 첫 줄
         // 이후 자식 초기화 로직
     }
 }</code></pre>

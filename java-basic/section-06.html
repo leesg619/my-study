@@ -37,7 +37,7 @@
       <li><strong>default(package-private)</strong>: 아무것도 안 붙였을 때 자동 적용. <strong>같은 패키지 안</strong>에서만 접근 가능.</li>
       <li><strong>protected</strong>: default 범위(같은 패키지) + <strong>패키지가 달라도 상속 관계</strong>에 있는 클래스에서는 접근 가능(상속을 배운 뒤 자세히 다룸).</li>
       <li><strong>public</strong>: 어디서든 접근 가능 — 가장 개방적.</li>
-      <li>차단 범위로 줄 세우면 <code>private &lt; default &lt; protected &lt; public</code> 순으로 점점 넓어진다. 네 제어자 모두 클래스, 필드, 생성자, 메서드에 적용할 수 있다(단, 지역 변수에는 스코프 자체가 이미 좁기 때문에 접근 제어자를 쓸 수 없다).</li>
+      <li>허용 범위로 줄 세우면 <code>private &lt; default &lt; protected &lt; public</code> 순으로 점점 넓어진다. 접근 제어자는 필드, 메서드, 생성자에 쓰고, 클래스 레벨에는 일부(<code>public</code>, <code>default</code>)만 쓸 수 있다(지역 변수에는 스코프 자체가 이미 좁기 때문에 접근 제어자를 쓸 수 없다).</li>
       <li>지금까지 예제에서 주로 default를 써온 것은, 아직 접근 제어자를 배우기 전에 <code>public</code>/<code>private</code>까지 신경 쓰게 하면 학습 부담이 커지기 때문이었을 뿐 — 실제로는 같은 패키지 안에 몰아둔 예제 클래스들끼리라 default로도 잘 동작했던 것이다.</li>
     </ul>
 
@@ -70,12 +70,12 @@
         if (isAmountValid(amount)) balance += amount;
     }
     public void withdraw(int amount) {
-        if (isAmountValid(amount) && balance >= amount) balance -= amount;
+        if (isAmountValid(amount) &amp;&amp; balance - amount &gt;= 0) balance -= amount;
     }
     public int getBalance() { return balance; }
 
     private boolean isAmountValid(int amount) { // 내부 전용 로직은 숨긴다
-        return amount > 0;
+        return amount &gt; 0;
     }
 }</code></pre>
 

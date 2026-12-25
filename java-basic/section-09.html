@@ -105,11 +105,12 @@ class ElectricCar extends Car {
       <li>상속 관계에서 인스턴스를 만들면 부모와 자식이 메모리에 함께 생긴다고 했다 — 그 말은 <strong>부모의 생성자도 반드시 호출되어야</strong> 한다는 뜻이다. 자식 생성자는 자기 로직을 실행하기 전에 반드시 부모 생성자를 먼저 호출해야 하며, 이를 위한 게 <code>super(...)</code>다.</li>
       <li>호출할 부모 생성자가 <strong>매개변수 없는 기본 생성자라면</strong> <code>super()</code> 호출은 생략해도 된다 — 자바 컴파일러가 자식 생성자 첫 줄에 자동으로 <code>super()</code>를 끼워 넣어주기 때문. 반대로 부모에 <strong>매개변수 있는 생성자만 있고</strong> 기본 생성자가 없다면, 자식은 반드시 <code>super(값)</code>을 명시적으로 호출해야 한다.</li>
       <li>생성자 실행 순서는 <strong>항상 최상위 부모부터 시작해서 자식 쪽으로 내려온다</strong> — 자식이 부모의 데이터를 활용할 수 있으려면 부모가 먼저 초기화되어 있어야 하기 때문에 합리적인 순서다.</li>
-      <li><code>this(...)</code>로 같은 클래스의 다른 생성자를 호출하더라도, 그 체인의 끝에서는 결국 <strong><code>super()</code>가 반드시 한 번은 호출되어야</strong> 한다 — 생성자의 첫 줄은 언제나 <code>this(...)</code> 또는 <code>super(...)</code> 둘 중 하나(혹은 생략된 암묵적 <code>super()</code>)다.</li>
+      <li><code>this(...)</code>로 같은 클래스의 다른 생성자를 호출하더라도, 그 체인의 끝에서는 결국 <strong><code>super()</code>가 반드시 한 번은 호출되어야</strong> 한다 — 자바 24까지 생성자의 첫 줄은 언제나 <code>this(...)</code> 또는 <code>super(...)</code> 둘 중 하나(혹은 생략된 암묵적 <code>super()</code>)다.</li>
+      <li><strong>자바 25부터</strong>는 <code>super(...)</code>·<code>this(...)</code> 앞에도 매개변수 검증 같은 코드를 둘 수 있다(<a href="https://openjdk.org/jeps/513" target="_blank" rel="noopener">JEP 513</a>) — 잘못된 값이면 부모 생성자를 부르기 전에 바로 막을 수 있다. 단, 그 코드에서는 아직 생성 중인 객체를 참조할 수 없다(선언할 때 초기화하지 않은 자기 필드에 값을 넣는 것만 예외).</li>
     </ul>
     <pre><code>class ClassC extends ClassB { // ClassB에는 기본 생성자가 없다
     ClassC() {
-        super(10, 20); // 부모 생성자 먼저 호출 — 반드시 첫 줄
+        super(10, 20); // 부모 생성자 먼저 호출 — 첫 줄 (자바 24까지 필수)
         // 이후 자식 초기화 로직
     }
 }</code></pre>

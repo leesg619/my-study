@@ -59,6 +59,33 @@
       <li><code>disconnect()</code>를 <code>finally</code>에 넣으면, 어떤 예외가 터지든 자원 해제가 100% 보장된다.</li>
       <li><code>catch</code> 없이 <code>try-finally</code>만 쓰는 것도 가능하다 — 이 경우 예외 자체는 처리하지 않고 밖으로 넘기지만, 자원 해제만큼은 보장하고 싶을 때 쓴다.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 246" role="img" aria-label="정상 종료, catch로 잡은 예외, catch로 못 잡은 예외 세 경우 모두 finally를 거치고, 못 잡은 예외는 finally가 실행된 뒤에 밖으로 던져지는 흐름">
+        <text class="title" x="1" y="17">정상 종료</text>
+        <rect class="frame" x="1" y="28" width="86" height="38" rx="6" /><text class="mid" x="44" y="52">try</text>
+        <path class="axis" d="M91 47 H244 M236 41 L244 47 L236 53" />
+        <rect class="tone-a" x="249" y="28" width="86" height="38" rx="6" /><text class="on-tone mid" x="292" y="52">finally</text>
+        <path class="axis" d="M339 47 H368 M360 41 L368 47 L360 53" />
+        <rect class="frame" x="373" y="28" width="106" height="38" rx="6" /><text class="mid" x="426" y="52">다음 코드</text>
+
+        <text class="title" x="1" y="105">catch로 잡은 예외</text>
+        <rect class="tone-b soft" x="1" y="116" width="86" height="38" rx="6" /><text class="mid" x="44" y="140">try</text>
+        <path class="axis" d="M91 135 H120 M112 129 L120 135 L112 141" />
+        <rect class="frame" x="125" y="116" width="86" height="38" rx="6" /><text class="mid" x="168" y="140">catch</text>
+        <path class="axis" d="M215 135 H244 M236 129 L244 135 L236 141" />
+        <rect class="tone-a" x="249" y="116" width="86" height="38" rx="6" /><text class="on-tone mid" x="292" y="140">finally</text>
+        <path class="axis" d="M339 135 H368 M360 129 L368 135 L360 141" />
+        <rect class="frame" x="373" y="116" width="106" height="38" rx="6" /><text class="mid" x="426" y="140">다음 코드</text>
+
+        <text class="title" x="1" y="193">catch로 못 잡은 예외</text>
+        <rect class="tone-b soft" x="1" y="204" width="86" height="38" rx="6" /><text class="mid" x="44" y="228">try</text>
+        <path class="axis" d="M91 223 H244 M236 217 L244 223 L236 229" />
+        <rect class="tone-a" x="249" y="204" width="86" height="38" rx="6" /><text class="on-tone mid" x="292" y="228">finally</text>
+        <path class="axis" d="M339 223 H368 M360 217 L368 223 L360 229" />
+        <rect class="tone-b soft" x="373" y="204" width="106" height="38" rx="6" /><text class="mid" x="426" y="228">밖으로 던짐</text>
+      </svg>
+      <figcaption>어느 길로 가도 <code>finally</code>를 거치므로 <code>disconnect()</code>가 빠지지 않는다</figcaption>
+    </figure>
     <pre><code>try {
     client.connect();
     client.send(message);
@@ -108,6 +135,24 @@
       <li>장점 4가지: <strong>리소스 누수 방지</strong>(닫는 걸 깜빡할 수가 없음), <strong>코드 간결화</strong>(명시적 <code>close()</code> 호출 불필요), <strong>스코프 축소</strong>(자원 변수가 <code>try</code> 블록 밖에서 실수로 쓰일 일이 없음), <strong>더 빠른 자원 해제</strong>(위의 "<code>catch</code> 전에 <code>close()</code>").</li>
       <li><code>AutoCloseable.close()</code>는 원래 <code>throws Exception</code>이 붙어 있지만, 구현 쪽에서 예외를 안 던지면 오버라이드할 때 빼도 된다.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 158" role="img" aria-label="예외가 났을 때 try-catch-finally는 catch 다음에 finally에서 자원을 닫고, try-with-resources는 close()로 자원을 먼저 닫은 뒤 catch로 가는 순서 비교">
+        <text class="title" x="1" y="17">try-catch-finally</text>
+        <rect class="tone-b soft" x="1" y="28" width="130" height="38" rx="6" /><text class="mid" x="66" y="52">try에서 예외</text>
+        <path class="axis" d="M135 47 H170 M162 41 L170 47 L162 53" />
+        <rect class="frame" x="175" y="28" width="130" height="38" rx="6" /><text class="mid" x="240" y="52">catch</text>
+        <path class="axis" d="M309 47 H344 M336 41 L344 47 L336 53" />
+        <rect class="tone-a" x="349" y="28" width="130" height="38" rx="6" /><text class="on-tone mid" x="414" y="52">자원 해제</text>
+
+        <text class="title" x="1" y="105">try-with-resources</text>
+        <rect class="tone-b soft" x="1" y="116" width="130" height="38" rx="6" /><text class="mid" x="66" y="140">try에서 예외</text>
+        <path class="axis" d="M135 135 H170 M162 129 L170 135 L162 141" />
+        <rect class="tone-a" x="175" y="116" width="130" height="38" rx="6" /><text class="on-tone mid" x="240" y="140">자원 해제</text>
+        <path class="axis" d="M309 135 H344 M336 129 L344 135 L336 141" />
+        <rect class="frame" x="349" y="116" width="130" height="38" rx="6" /><text class="mid" x="414" y="140">catch</text>
+      </svg>
+      <figcaption>예외가 났을 때 자원을 닫는 시점 — 위는 <code>finally</code>, 아래는 자동 호출되는 <code>close()</code></figcaption>
+    </figure>
     <pre><code>class NetworkClientV5 implements AutoCloseable {
     @Override
     public void close() {

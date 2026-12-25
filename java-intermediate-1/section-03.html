@@ -32,6 +32,27 @@
       <li>그런데 문자열 <strong>리터럴</strong>끼리는 얘기가 다르다 — 자바는 성능 최적화를 위해 <strong>문자열 풀(String Pool)</strong>이라는 공간에 리터럴을 저장해두고, 같은 리터럴이 또 나오면 새로 안 만들고 기존 인스턴스를 재사용한다. 그래서 <code>String s3 = "hello"; String s4 = "hello";</code>는 <code>==</code> 비교에서도 <code>true</code>가 나올 수 있다.</li>
       <li>문제는 메서드를 작성하는 입장에서 매개변수로 들어온 문자열이 <code>new</code>로 만들어졌는지 리터럴(풀에서 왔는지) 알 방법이 없다는 것 — 그래서 <strong>문자열 비교는 항상 <code>equals()</code></strong>를 써야 한다.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 270" role="img" aria-label="new String으로 만든 두 문자열은 서로 다른 인스턴스를 가리켜 == 비교가 false이고, 같은 리터럴을 쓴 s3와 s4는 문자열 풀의 같은 인스턴스를 가리켜 true가 되는 비교">
+        <text class="title" x="1" y="17">new — 인스턴스가 달라 == 는 false</text>
+        <rect class="frame" x="1" y="30" width="164" height="38" rx="6" /><text class="mid" x="83" y="54">new String("hello")</text>
+        <rect class="tone-b soft" x="289" y="30" width="190" height="38" rx="6" /><text class="mid" x="384" y="54">"hello"</text>
+        <path class="axis" d="M169 49 H284 M276 43 L284 49 L276 55" />
+        <rect class="frame" x="1" y="80" width="164" height="38" rx="6" /><text class="mid" x="83" y="104">new String("hello")</text>
+        <rect class="tone-b soft" x="289" y="80" width="190" height="38" rx="6" /><text class="mid" x="384" y="104">"hello"</text>
+        <path class="axis" d="M169 99 H284 M276 93 L284 99 L276 105" />
+
+        <text class="title" x="1" y="159">리터럴 — 인스턴스가 같아 == 는 true</text>
+        <rect class="frame" x="1" y="174" width="164" height="38" rx="6" /><text class="mid" x="83" y="198">s3 = "hello"</text>
+        <rect class="frame" x="1" y="228" width="164" height="38" rx="6" /><text class="mid" x="83" y="252">s4 = "hello"</text>
+        <rect class="frame" x="275" y="172" width="204" height="96" rx="10" />
+        <text class="muted" x="289" y="196">문자열 풀</text>
+        <rect class="tone-a soft" x="289" y="208" width="176" height="44" rx="6" /><text class="mid" x="377" y="235">"hello"</text>
+        <path class="axis" d="M169 193 L284 222 M275 226 L284 222 L278 214" />
+        <path class="axis" d="M169 247 L284 236 M277 243 L284 236 L276 231" />
+      </svg>
+      <figcaption>같은 "hello"라도 만든 방법에 따라 <code>==</code> 결과가 달라진다</figcaption>
+    </figure>
 
     <h2>String은 불변 객체</h2>
     <ul>

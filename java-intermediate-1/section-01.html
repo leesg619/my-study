@@ -31,6 +31,18 @@
       <li><strong>명시적 상속</strong>: 개발자가 직접 <code>extends</code>로 적는 것. <code>extends Object</code>는 어차피 자동으로 되므로 생략하는 게 관례.</li>
       <li>예: <code>Parent extends Object</code>(묵시적) → <code>Child extends Parent</code>(명시적) 라면, <code>Child</code>는 <code>Parent</code>를 거쳐 <code>Object</code>의 <code>toString()</code>까지 그대로 물려받는다. <code>Child</code>·<code>Parent</code> 어디에도 <code>toString()</code>을 작성한 적이 없어도 호출되는 이유.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 250" role="img" aria-label="child.toString()을 호출하면 Child와 Parent에는 toString()이 없어 상속 관계를 따라 올라가 최상위 부모 Object의 toString()을 실행하는 구조">
+        <rect class="tone-a soft" x="1" y="1" width="210" height="58" rx="6" /><text class="title mid" x="106" y="25">Object</text><text class="mid" x="106" y="48">toString() 실행</text>
+        <path class="axis" d="M106 94 V63 M100 71 L106 63 L112 71" /><text class="muted" x="122" y="83">묵시적 상속 (extends 생략)</text>
+        <rect class="frame" x="1" y="96" width="210" height="58" rx="6" /><text class="title mid" x="106" y="120">Parent</text><text class="muted mid" x="106" y="143">toString() 없음</text>
+        <path class="axis" d="M106 189 V158 M100 166 L106 158 L112 166" /><text class="muted" x="122" y="178">명시적 상속 (extends Parent)</text>
+        <rect class="frame" x="1" y="191" width="210" height="58" rx="6" /><text class="title mid" x="106" y="215">Child</text><text class="muted mid" x="106" y="238">toString() 없음</text>
+        <rect class="tone-b soft" x="309" y="200" width="170" height="40" rx="6" /><text class="mid" x="394" y="225">child.toString()</text>
+        <path class="axis" d="M305 220 H216 M224 214 L216 220 L224 226" /><text class="muted mid" x="262" y="211">호출</text>
+      </svg>
+      <figcaption>자기 클래스에 없으면 부모로 올라가며 찾는다</figcaption>
+    </figure>
     <h3>Object가 최상위인 이유</h3>
     <ul>
       <li>모든 객체에게 필요한 공통 기능(정보 제공, 비교 등)을 한곳에서 제공 — 매번 새로 안 만들어도 됨.</li>
@@ -95,6 +107,25 @@ if (obj instanceof Dog) {
       <li>예: 회원 번호가 같은 두 <code>User</code> 인스턴스는 물리적으로 다른 객체(동일성 없음)지만, 논리적으로는 같은 회원(동등성 있음)일 수 있다.</li>
       <li>주의: 기본 <code>Object.equals()</code>는 내부적으로 <code>==</code>와 동일하게 동작한다 — 오버라이딩 없이 필드 값이 같은 두 객체를 비교하면 <code>false</code>가 나옴. <code>Object</code>는 어떤 필드를 기준으로 "논리적으로 같다"고 볼지 알 수 없기 때문.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 262" role="img" aria-label="두 변수가 같은 User 인스턴스를 가리키면 동일성과 동등성이 모두 있고, 회원 번호만 같은 서로 다른 User 인스턴스를 가리키면 동일성은 없고 동등성만 있는 비교">
+        <text class="title" x="1" y="17">같은 인스턴스 — 동일성 O, 동등성 O</text>
+        <rect class="frame" x="1" y="30" width="110" height="38" rx="6" /><text class="mid" x="56" y="54">변수 a</text>
+        <rect class="frame" x="1" y="80" width="110" height="38" rx="6" /><text class="mid" x="56" y="104">변수 b</text>
+        <rect class="tone-a soft" x="254" y="44" width="225" height="60" rx="6" /><text class="muted mid" x="366" y="68">User 인스턴스</text><text class="mid" x="366" y="91">회원 번호 100</text>
+        <path class="axis" d="M115 49 L249 66 M241 59 L249 66 L240 71" />
+        <path class="axis" d="M115 99 L249 82 M240 77 L249 82 L241 89" />
+
+        <text class="title" x="1" y="157">회원 번호만 같음 — 동일성 X, 동등성 O</text>
+        <rect class="frame" x="1" y="170" width="110" height="40" rx="6" /><text class="mid" x="56" y="195">변수 a</text>
+        <rect class="tone-a soft" x="254" y="170" width="225" height="40" rx="6" /><text class="mid" x="366" y="195">User · 회원 번호 100</text>
+        <path class="axis" d="M115 190 H249 M241 184 L249 190 L241 196" />
+        <rect class="frame" x="1" y="220" width="110" height="40" rx="6" /><text class="mid" x="56" y="245">변수 b</text>
+        <rect class="tone-b soft" x="254" y="220" width="225" height="40" rx="6" /><text class="mid" x="366" y="245">User · 회원 번호 100</text>
+        <path class="axis" d="M115 240 H249 M241 234 L249 240 L241 246" />
+      </svg>
+      <figcaption>회원 번호를 비교하도록 <code>equals()</code>를 오버라이딩했을 때 (100은 예로 든 번호)</figcaption>
+    </figure>
 
     <h2>equals() 구현</h2>
     <pre><code>class UserV2 {

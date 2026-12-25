@@ -23,6 +23,27 @@
       <li><strong>참조형</strong>은 참조값을 복사해서 대입하므로, 여러 변수가 같은 인스턴스를 가리킬 수 있다 — <code>Address b = a;</code> 후 <code>b</code>의 값을 바꾸면 <code>a</code>도 같이 바뀐다.</li>
       <li>둘 다 "값을 복사해서 대입한다"는 같은 원칙을 따르는데, 참조형은 그 값이 참조값이라서 결과적으로 인스턴스를 공유하게 되는 것.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 170" role="img" aria-label="b = a로 대입한 뒤 b를 바꾸면, 기본형은 a가 10으로 남고 b만 20이 되지만 참조형은 a와 b가 같은 Address 인스턴스를 가리켜 함께 바뀌는 비교">
+        <rect class="frame" x="1" y="1" width="176" height="168" rx="10" />
+        <text class="title" x="16" y="27">기본형 — 따로</text>
+        <text x="24" y="69">a</text>
+        <rect class="tone-a soft" x="48" y="44" width="112" height="40" rx="6" /><text class="mid" x="104" y="69">10 그대로</text>
+        <text x="24" y="133">b</text>
+        <rect class="tone-b soft" x="48" y="108" width="112" height="40" rx="6" /><text class="mid" x="104" y="133">20으로 변경</text>
+
+        <rect class="frame" x="191" y="1" width="288" height="168" rx="10" />
+        <text class="title" x="206" y="27">참조형 — 공유</text>
+        <text x="212" y="69">a</text>
+        <rect class="tone-a soft" x="234" y="44" width="72" height="40" rx="6" /><text class="mid" x="270" y="69">참조값</text>
+        <text x="212" y="133">b</text>
+        <rect class="tone-a soft" x="234" y="108" width="72" height="40" rx="6" /><text class="mid" x="270" y="133">참조값</text>
+        <rect class="tone-b soft" x="362" y="64" width="104" height="64" rx="6" /><text class="muted mid" x="414" y="89">Address</text><text class="mid" x="414" y="113">값이 바뀜</text>
+        <path class="axis" d="M310 64 L357 86 M347 87 L357 86 L352 77" />
+        <path class="axis" d="M310 128 L357 106 M352 115 L357 106 L347 105" />
+      </svg>
+      <figcaption><code>b = a</code>로 대입한 뒤 <code>b</code>를 바꾼 모습 (10과 20은 예로 든 값)</figcaption>
+    </figure>
 
     <h2>공유 참조와 사이드 이펙트</h2>
     <ul>
@@ -58,6 +79,25 @@
       <li><code>MemberV2</code>가 <code>ImmutableAddress</code>를 갖는 경우: <code>setValue</code>가 아예 없으므로 값을 바꾸려는 시도 자체가 컴파일 오류가 된다.</li>
       <li>→ 회원 B의 주소를 바꾸려면 <strong>새 <code>ImmutableAddress</code> 인스턴스를 만들어서</strong> <code>memberB.setAddress(new ImmutableAddress("부산"))</code>처럼 통째로 교체해야 한다. 이 경우 회원 A는 기존 주소를 그대로 유지한다.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 276" role="img" aria-label="가변 Address를 공유하면 회원 B의 주소를 바꿀 때 회원 A도 부산이 되지만, 불변 객체는 회원 B만 새 ImmutableAddress 인스턴스로 교체해 회원 A의 주소가 그대로 남는 비교">
+        <text class="title" x="1" y="17">가변 — A의 주소까지 바뀐다</text>
+        <rect class="frame" x="1" y="30" width="110" height="40" rx="6" /><text class="mid" x="56" y="55">회원 A</text>
+        <rect class="frame" x="1" y="82" width="110" height="40" rx="6" /><text class="mid" x="56" y="107">회원 B</text>
+        <rect class="tone-b soft" x="254" y="44" width="225" height="64" rx="6" /><text class="muted mid" x="366" y="69">Address (공유)</text><text class="mid" x="366" y="93">"부산"</text>
+        <path class="axis" d="M115 50 L249 67 M241 60 L249 67 L240 72" />
+        <path class="axis" d="M115 102 L249 85 M240 80 L249 85 L241 92" />
+
+        <text class="title" x="1" y="161">불변 — B만 새 인스턴스로 교체한다</text>
+        <rect class="frame" x="1" y="174" width="110" height="44" rx="6" /><text class="mid" x="56" y="201">회원 A</text>
+        <rect class="tone-a soft" x="254" y="174" width="225" height="44" rx="6" /><text class="mid" x="366" y="201">기존 주소 그대로</text>
+        <path class="axis" d="M115 196 H249 M241 190 L249 196 L241 202" />
+        <rect class="frame" x="1" y="230" width="110" height="44" rx="6" /><text class="mid" x="56" y="257">회원 B</text>
+        <rect class="tone-b soft" x="254" y="230" width="225" height="44" rx="6" /><text class="mid" x="366" y="257">새 인스턴스 "부산"</text>
+        <path class="axis" d="M115 252 H249 M241 246 L249 252 L241 258" />
+      </svg>
+      <figcaption>회원 B의 주소를 "부산"으로 바꾼 뒤의 모습</figcaption>
+    </figure>
 
     <h2>불변 객체의 값 변경</h2>
     <ul>

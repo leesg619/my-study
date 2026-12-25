@@ -48,6 +48,22 @@
       <li>상수는 <code>static</code>이므로 <code>static import</code>를 쓰면 <code>Grade.BASIC</code> 대신 <code>BASIC</code>만으로 쓸 수 있어 더 간결해진다.</li>
       <li>장점 3가지: <strong>타입 안전성</strong>(정의된 상수 외엔 애초에 불가능), <strong>간결함</strong>(패턴을 직접 구현할 필요 없음), <strong>확장성</strong>(새 등급 추가가 쉬움).</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 196" role="img" aria-label="Grade 열거형의 상수 BASIC, GOLD, DIAMOND가 각각 서로 다른 Grade 인스턴스를 하나씩 가리키는 구조">
+        <text class="title" x="1" y="17">상수 (static)</text>
+        <text class="title" x="265" y="17">고유 인스턴스</text>
+        <rect class="frame" x="1" y="30" width="170" height="46" rx="6" /><text class="mid" x="86" y="58">Grade.BASIC</text>
+        <path class="axis" d="M175 53 H260 M252 47 L260 53 L252 59" />
+        <rect class="tone-a soft" x="265" y="30" width="214" height="46" rx="6" /><text class="mid" x="372" y="58">Grade 인스턴스 ①</text>
+        <rect class="frame" x="1" y="89" width="170" height="46" rx="6" /><text class="mid" x="86" y="117">Grade.GOLD</text>
+        <path class="axis" d="M175 112 H260 M252 106 L260 112 L252 118" />
+        <rect class="tone-a soft" x="265" y="89" width="214" height="46" rx="6" /><text class="mid" x="372" y="117">Grade 인스턴스 ②</text>
+        <rect class="frame" x="1" y="148" width="170" height="46" rx="6" /><text class="mid" x="86" y="176">Grade.DIAMOND</text>
+        <path class="axis" d="M175 171 H260 M252 165 L260 171 L252 177" />
+        <rect class="tone-a soft" x="265" y="148" width="214" height="46" rx="6" /><text class="mid" x="372" y="176">Grade 인스턴스 ③</text>
+      </svg>
+      <figcaption>생성자가 <code>private</code>이라 이 셋 말고는 <code>Grade</code>를 만들 수 없다</figcaption>
+    </figure>
     <pre><code>enum Grade {
     BASIC, GOLD, DIAMOND
 }</code></pre>

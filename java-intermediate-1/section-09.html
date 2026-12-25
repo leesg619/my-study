@@ -34,6 +34,20 @@
       <li><code>RuntimeException</code>과 그 하위는 전부 <strong>언체크(unchecked) 예외</strong> = 런타임 예외 — 이 둘은 사실상 같은 말로 쓰인다.</li>
       <li>상속 관계가 예외 처리에도 그대로 적용된다 — <code>catch (RuntimeException e)</code>로 잡으면 그 자식 예외들도 전부 잡힌다. 다만 <code>Throwable</code>을 통째로 잡으면 <code>Error</code>까지 잡혀버리므로, <strong>애플리케이션 로직에서는 <code>Exception</code>부터 시작</strong>해야 한다.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 282" role="img" aria-label="Object 아래 Throwable, 그 아래 Error와 Exception이 있고, Exception의 자식 중 RuntimeException 쪽은 언체크 예외, 나머지는 체크 예외인 계층도">
+        <rect class="frame" x="170" y="1" width="140" height="36" rx="6" /><text class="mid" x="240" y="24">Object</text>
+        <path class="axis" d="M240 38 V56" />
+        <rect class="frame" x="170" y="57" width="140" height="36" rx="6" /><text class="mid" x="240" y="80">Throwable</text>
+        <path class="axis" d="M240 94 V108 H76 V123 M240 108 H340 V123" />
+        <rect class="frame" x="1" y="124" width="150" height="60" rx="6" /><text class="title mid" x="76" y="148">Error</text><text class="muted mid" x="76" y="172">잡지 않는다</text>
+        <rect class="tone-a soft" x="200" y="124" width="279" height="60" rx="6" /><text class="title mid" x="340" y="148">Exception</text><text class="mid" x="340" y="172">체크 예외</text>
+        <path class="axis" d="M340 185 V202 H259 V220 M340 202 H404 V220" />
+        <rect class="tone-a soft" x="200" y="221" width="118" height="60" rx="6" /><text class="title mid" x="259" y="245">그 밖의 자식</text><text class="mid" x="259" y="269">체크 예외</text>
+        <rect class="tone-b soft" x="328" y="221" width="151" height="60" rx="6" /><text class="title mid" x="404" y="245">RuntimeException</text><text class="mid" x="404" y="269">언체크 예외</text>
+      </svg>
+      <figcaption>언체크 예외는 <code>RuntimeException</code>과 그 하위 전부다</figcaption>
+    </figure>
 
     <h2>예외 처리 기본 규칙</h2>
     <ul>
@@ -41,6 +55,22 @@
       <li><code>client → service → main</code> 구조에서 <code>client</code>가 못 잡으면 <code>service</code>로, <code>service</code>도 못 잡으면 <code>main</code>으로 전파되고, <code>main</code>까지 못 잡으면 JVM이 예외 로그를 출력하며 <strong>프로그램 자체가 종료</strong>된다 — 개발 중 콘솔에 빨간 스택 트레이스가 뜨고 멈추는 게 바로 이 상황.</li>
       <li>여기도 상속 규칙이 그대로 적용 — 부모 타입으로 <code>catch</code>/<code>throws</code> 하면 자식 예외까지 함께 처리·전파된다.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 248" role="img" aria-label="client에서 발생한 예외를 잡지 못하면 service, main, JVM 순서로 위로 전파되고, JVM까지 가면 예외 로그를 출력하고 프로그램이 종료되는 흐름">
+        <rect class="tone-b" x="1" y="1" width="120" height="40" rx="6" /><text class="on-tone mid" x="61" y="26">JVM</text>
+        <text x="140" y="26">예외 로그를 출력하고 프로그램 종료</text>
+        <path class="axis" d="M61 67 V45 M55 53 L61 45 L67 53" />
+        <rect class="frame" x="1" y="69" width="120" height="40" rx="6" /><text class="mid" x="61" y="94">main</text>
+        <text class="muted" x="140" y="94">못 잡으면 JVM으로</text>
+        <path class="axis" d="M61 135 V113 M55 121 L61 113 L67 121" />
+        <rect class="frame" x="1" y="137" width="120" height="40" rx="6" /><text class="mid" x="61" y="162">service</text>
+        <text class="muted" x="140" y="162">못 잡으면 main으로</text>
+        <path class="axis" d="M61 203 V181 M55 189 L61 181 L67 189" />
+        <rect class="tone-b soft" x="1" y="205" width="120" height="40" rx="6" /><text class="mid" x="61" y="230">client</text>
+        <text class="muted" x="140" y="230">예외 발생 — 못 잡으면 service로</text>
+      </svg>
+      <figcaption>중간에 누군가 잡아서 처리하면 전파는 거기서 멈춘다</figcaption>
+    </figure>
 
     <h2>체크 예외</h2>
     <ul>

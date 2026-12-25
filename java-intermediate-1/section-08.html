@@ -31,6 +31,27 @@
       <li>답은 <strong>지역 변수 캡처</strong>다: 지역 클래스의 인스턴스를 생성하는 시점에, 그 인스턴스가 필요로 하는 지역 변수의 <strong>값을 복사해서 인스턴스 내부 필드로 저장</strong>해둔다 (스크린샷처럼 그 순간의 값을 찍어두는 것). 이후 그 변수에 접근하는 건 스택의 원본이 아니라 인스턴스 안에 캡처되어 저장된 사본이다.</li>
       <li>실제로 <code>getClass().getDeclaredFields()</code>로 까보면, 코드에는 없던 필드가 자동으로 생성되어 캡처한 지역 변수 값과 바깥 인스턴스 참조를 들고 있는 걸 확인할 수 있다.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 280" role="img" aria-label="지역 클래스 인스턴스를 생성할 때 스택의 지역 변수 localVar 값 10이 힙의 인스턴스 안으로 복사되고, process() 메서드가 끝나 스택의 원본이 사라져도 인스턴스 안의 사본은 남아 있는 비교">
+        <text class="title" x="1" y="17">① 인스턴스 생성 — 값을 복사해 둔다</text>
+        <rect class="frame" x="1" y="30" width="172" height="92" rx="10" />
+        <text class="muted" x="15" y="54">스택 · process()</text>
+        <rect class="tone-b soft" x="15" y="66" width="144" height="42" rx="6" /><text class="mid" x="87" y="92">localVar = 10</text>
+        <rect class="frame" x="255" y="30" width="224" height="92" rx="10" />
+        <text class="muted" x="269" y="54">힙 · LocalPrinter 인스턴스</text>
+        <rect class="tone-a soft" x="269" y="66" width="196" height="42" rx="6" /><text class="mid" x="367" y="92">localVar 사본 = 10</text>
+        <path class="axis" d="M163 87 H264 M256 81 L264 87 L256 93" /><text class="muted mid" x="214" y="76">캡처</text>
+
+        <text class="title" x="1" y="165">② 메서드 종료 — 사본은 남는다</text>
+        <rect class="axis" x="1" y="178" width="172" height="92" rx="10" stroke-dasharray="5 4" />
+        <text class="muted" x="15" y="202">스택 · process()</text>
+        <text class="muted mid" x="87" y="240">원본이 사라졌다</text>
+        <rect class="frame" x="255" y="178" width="224" height="92" rx="10" />
+        <text class="muted" x="269" y="202">힙 · LocalPrinter 인스턴스</text>
+        <rect class="tone-a soft" x="269" y="214" width="196" height="42" rx="6" /><text class="mid" x="367" y="240">localVar 사본 = 10</text>
+      </svg>
+      <figcaption>메서드가 끝난 뒤 <code>print()</code>가 읽는 값은 인스턴스 안의 사본이다</figcaption>
+    </figure>
     <pre><code>Printer process(int paramVar) {
     int localVar = 10;
     class LocalPrinter implements Printer {

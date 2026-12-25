@@ -46,6 +46,26 @@
       <li>업캐스팅은 "객체를 만들 때 이미 부모까지 다 함께 생성되므로" 항상 안전하지만, 다운캐스팅은 "그 자식 부분이 실제로 존재하는지"를 실행 시점에야 확인할 수 있어 <strong>근본적으로 위험</strong>하다.</li>
       <li>컴파일 오류는 실행 전에 IDE가 잡아주지만, <code>ClassCastException</code> 같은 런타임 오류는 프로그램이 실제로 그 코드를 지나갈 때만 터진다 — 사용자가 쓰다가 마주칠 수 있다는 점에서 훨씬 위험하고 고치기도 번거롭다.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 232" role="img" aria-label="new Child()로 만든 객체에는 Parent와 Child 부분이 모두 있어 다운캐스팅에 성공하고, new Parent()로 만든 객체에는 Child 부분이 없어 ClassCastException이 발생하는 비교">
+        <rect class="frame" x="1" y="1" width="228" height="162" rx="10" />
+        <text class="title" x="16" y="27">new Child()</text>
+        <rect class="tone-a soft" x="16" y="42" width="198" height="48" rx="6" /><text class="mid" x="115" y="71">Parent</text>
+        <rect class="tone-b soft" x="16" y="98" width="198" height="48" rx="6" /><text class="mid" x="115" y="127">Child</text>
+        <path class="axis" d="M115 188 V151 M109 159 L115 151 L121 159" />
+        <text class="muted" x="129" y="183">(Child) p</text>
+        <text class="title mid" x="115" y="216">다운캐스팅 성공</text>
+
+        <rect class="frame" x="251" y="1" width="228" height="162" rx="10" />
+        <text class="title" x="266" y="27">new Parent()</text>
+        <rect class="tone-a soft" x="266" y="42" width="198" height="48" rx="6" /><text class="mid" x="365" y="71">Parent</text>
+        <rect class="axis" x="266" y="98" width="198" height="48" rx="6" stroke-dasharray="5 4" /><text class="muted mid" x="365" y="127">Child 없음</text>
+        <path class="axis" d="M365 188 V151 M359 159 L365 151 L371 159" />
+        <text class="muted" x="379" y="183">(Child) p</text>
+        <text class="title mid" x="365" y="216">ClassCastException</text>
+      </svg>
+      <figcaption>변수 타입은 둘 다 <code>Parent p</code> — 실제로 만든 객체가 무엇인지에 따라 갈린다</figcaption>
+    </figure>
 
     <h2>instanceof — 안전하게 확인하고 다운캐스팅</h2>
     <ul>
@@ -74,6 +94,27 @@ class Child extends Parent {
 
 Parent poly = new Child();
 poly.method(); // "child" — 오버라이딩된 쪽이 우선</code></pre>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 238" role="img" aria-label="Parent 타입 변수 poly로 value를 읽으면 Child 인스턴스 안의 Parent 부분으로, method()를 호출하면 오버라이딩된 Child 부분으로 가는 구조">
+        <text class="title" x="1" y="27">poly</text><text class="muted" x="38" y="27">(Parent 타입)</text>
+        <rect class="frame" x="1" y="76" width="128" height="38" rx="6" /><text class="mid" x="65" y="100">poly.value</text>
+        <rect class="frame" x="1" y="170" width="128" height="38" rx="6" /><text class="mid" x="65" y="194">poly.method()</text>
+
+        <rect class="frame" x="201" y="1" width="278" height="236" rx="10" />
+        <text class="title" x="216" y="27">Child 인스턴스</text>
+        <rect class="tone-a soft" x="216" y="42" width="248" height="84" rx="6" />
+        <text class="muted" x="230" y="64">Parent</text>
+        <rect class="tone-a" x="230" y="76" width="90" height="38" rx="6" /><text class="on-tone mid" x="275" y="100">value</text>
+        <rect class="frame" x="330" y="76" width="120" height="38" rx="6" /><text class="muted mid" x="390" y="100">method()</text>
+        <rect class="tone-b soft" x="216" y="136" width="248" height="84" rx="6" />
+        <text class="muted" x="230" y="158">Child</text>
+        <rect class="tone-b" x="230" y="170" width="220" height="38" rx="6" /><text class="on-tone mid" x="340" y="194">method() 오버라이딩</text>
+
+        <path class="axis" d="M129 95 H224 M216 89 L224 95 L216 101" />
+        <path class="axis" d="M129 189 H224 M216 183 L224 189 L216 195" />
+      </svg>
+      <figcaption><code>Parent poly = new Child()</code>일 때 — 필드는 변수 타입, 메서드는 오버라이딩된 쪽</figcaption>
+    </figure>
 
     <h2>정리</h2>
     <ul>

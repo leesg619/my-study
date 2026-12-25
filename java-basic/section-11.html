@@ -88,6 +88,29 @@ static void soundAnimal(Animal animal) {
       <li><code>Dog</code>는 <code>Fly</code>를 구현하지 않았으므로 <code>Fly</code> 타입으로 취급될 수 없다 — <code>void flyAnimal(Fly f)</code> 같은 메서드에 <code>Dog</code> 인스턴스를 넘기면 컴파일 오류가 난다. 반면 <code>Bird</code>·<code>Chicken</code>은 <code>AbstractAnimal</code> 타입으로도 <code>Fly</code> 타입으로도 참조될 수 있다.</li>
       <li>정리: <strong>클래스 상속은 최대 하나</strong>, <strong>인터페이스 구현은 여러 개 가능</strong> — 이 비대칭이 자바가 다중 상속 문제 없이도 유연한 다형성을 제공하는 방법이다.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 270" role="img" aria-label="Dog, Bird, Chicken은 모두 AbstractAnimal을 상속하고, Bird와 Chicken만 Fly 인터페이스를 함께 구현하는 구조">
+        <rect class="tone-a soft" x="1" y="1" width="478" height="62" rx="6" />
+        <text class="title mid" x="240" y="27">AbstractAnimal (추상 클래스)</text><text class="muted mid" x="240" y="50">sound() 추상 · move() 일반</text>
+
+        <rect class="frame" x="1" y="113" width="146" height="44" rx="6" /><text class="mid" x="74" y="140">Dog</text>
+        <rect class="frame" x="167" y="113" width="146" height="44" rx="6" /><text class="mid" x="240" y="140">Bird</text>
+        <rect class="frame" x="333" y="113" width="146" height="44" rx="6" /><text class="mid" x="406" y="140">Chicken</text>
+
+        <path class="axis" d="M74 113 V69 M68 77 L74 69 L80 77" /><text class="muted" x="86" y="96">extends</text>
+        <path class="axis" d="M240 113 V69 M234 77 L240 69 L246 77" /><text class="muted" x="252" y="96">extends</text>
+        <path class="axis" d="M406 113 V69 M400 77 L406 69 L412 77" /><text class="muted" x="418" y="96">extends</text>
+
+        <path class="axis" d="M240 157 V199" stroke-dasharray="5 4" /><path class="axis" d="M234 193 L240 201 L246 193" />
+        <path class="axis" d="M406 157 V199" stroke-dasharray="5 4" /><path class="axis" d="M400 193 L406 201 L412 193" />
+        <text class="muted mid" x="323" y="184">implements</text>
+        <text class="muted mid" x="74" y="184">Fly 타입이 아니다</text>
+
+        <rect class="tone-b soft" x="167" y="207" width="312" height="62" rx="6" />
+        <text class="title mid" x="323" y="233">Fly (인터페이스)</text><text class="muted mid" x="323" y="256">fly()</text>
+      </svg>
+      <figcaption><code>Bird</code>와 <code>Chicken</code>만 <code>Fly</code> 타입으로도 참조된다</figcaption>
+    </figure>
 
     <h2>정리</h2>
     <ul>

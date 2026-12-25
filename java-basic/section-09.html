@@ -42,6 +42,28 @@ class ElectricCar extends Car {
       <li>메서드를 호출하면, <strong>호출에 쓰인 변수의 타입부터</strong> 메서드를 찾기 시작한다. <code>electricCar.charge()</code>는 <code>ElectricCar</code>에서 바로 찾아 호출되고, <code>electricCar.move()</code>는 <code>ElectricCar</code>에 없으므로 <strong>부모(<code>Car</code>)로 올라가 찾는다</strong>. 최상위까지 올라가도 없으면 컴파일 오류.</li>
       <li>이 "타입 기준으로 찾다가 없으면 부모로 올라간다"는 탐색 규칙이 뒤에 나올 <strong>다형성</strong>을 이해하는 토대가 된다.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 278" role="img" aria-label="ElectricCar 인스턴스 안에 부모 Car 영역과 자식 ElectricCar 영역이 함께 있고, charge()는 자식 영역에서 바로 찾지만 move()는 자식 영역에 없어 부모 영역으로 올라가 찾는 구조">
+        <rect class="frame" x="224" y="1" width="255" height="276" rx="10" />
+        <text class="title" x="240" y="27">ElectricCar 인스턴스</text>
+        <rect class="tone-a soft" x="240" y="42" width="224" height="72" rx="6" />
+        <text class="muted" x="252" y="62">Car (부모)</text>
+        <rect class="tone-a" x="252" y="70" width="200" height="34" rx="6" /><text class="on-tone mid" x="352" y="92">move()</text>
+        <rect class="tone-b soft" x="240" y="142" width="224" height="120" rx="6" />
+        <text class="muted" x="252" y="163">ElectricCar (자식)</text>
+        <rect class="axis" x="252" y="172" width="200" height="34" rx="6" stroke-dasharray="5 4" /><text class="muted mid" x="352" y="194">move() 없음</text>
+        <rect class="tone-b" x="252" y="216" width="200" height="34" rx="6" /><text class="on-tone mid" x="352" y="238">charge()</text>
+        <path class="axis" d="M430 172 V110 M424 118 L430 110 L436 118" />
+        <text class="muted mid" x="332" y="133">없으면 부모로 올라간다</text>
+
+        <text class="muted" x="1" y="159">ElectricCar부터 찾는다</text>
+        <rect class="frame" x="1" y="172" width="170" height="34" rx="6" /><text class="mid" x="86" y="194">electricCar.move()</text>
+        <rect class="frame" x="1" y="216" width="170" height="34" rx="6" /><text class="mid" x="86" y="238">electricCar.charge()</text>
+        <path class="axis" d="M171 189 H246 M238 183 L246 189 L238 195" />
+        <path class="axis" d="M171 233 H246 M238 227 L246 233 L238 239" />
+      </svg>
+      <figcaption>변수 타입이 <code>ElectricCar</code>일 때 — 인스턴스는 하나, 영역은 둘</figcaption>
+    </figure>
 
     <h2>상속과 기능 추가 — "확장"</h2>
     <ul>

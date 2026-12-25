@@ -32,11 +32,20 @@
     </ul>
 
     <h2>접근 제어자 네 가지</h2>
+    <table>
+      <thead>
+        <tr><th></th><th>내부</th><th>패키지</th><th>상속</th><th>그 외</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row"><code>private</code></th><td>O</td><td>X</td><td>X</td><td>X</td></tr>
+        <tr><th scope="row"><code>default</code></th><td>O</td><td>O</td><td>X</td><td>X</td></tr>
+        <tr><th scope="row"><code>protected</code></th><td>O</td><td>O</td><td>O</td><td>X</td></tr>
+        <tr><th scope="row"><code>public</code></th><td>O</td><td>O</td><td>O</td><td>O</td></tr>
+      </tbody>
+    </table>
     <ul>
-      <li><strong>private</strong>: 선언된 클래스 내부에서만 — 가장 강력한 차단.</li>
-      <li><strong>default(package-private)</strong>: 아무것도 안 붙였을 때 자동 적용. <strong>같은 패키지 안</strong>에서만 접근 가능.</li>
-      <li><strong>protected</strong>: default 범위(같은 패키지) + <strong>패키지가 달라도 상속 관계</strong>에 있는 클래스에서는 접근 가능(상속을 배운 뒤 자세히 다룸).</li>
-      <li><strong>public</strong>: 어디서든 접근 가능 — 가장 개방적.</li>
+      <li>표의 "내부"는 선언된 클래스 안, "패키지"는 <strong>같은 패키지 안</strong>, "상속"은 <strong>패키지가 달라도 상속 관계</strong>에 있는 클래스를 뜻한다(상속을 배운 뒤 자세히 다룸).</li>
+      <li><strong>default(package-private)</strong>는 아무것도 안 붙였을 때 자동 적용된다. <strong>private</strong>이 가장 강력한 차단, <strong>public</strong>이 가장 개방적이다.</li>
       <li>허용 범위로 줄 세우면 <code>private &lt; default &lt; protected &lt; public</code> 순으로 점점 넓어진다. 접근 제어자는 필드, 메서드, 생성자에 쓰고, 클래스 레벨에는 일부(<code>public</code>, <code>default</code>)만 쓸 수 있다(지역 변수에는 스코프 자체가 이미 좁기 때문에 접근 제어자를 쓸 수 없다).</li>
       <li>지금까지 예제에서 주로 default를 써온 것은, 아직 접근 제어자를 배우기 전에 <code>public</code>/<code>private</code>까지 신경 쓰게 하면 학습 부담이 커지기 때문이었을 뿐 — 실제로는 같은 패키지 안에 몰아둔 예제 클래스들끼리라 default로도 잘 동작했던 것이다.</li>
     </ul>

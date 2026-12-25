@@ -37,6 +37,26 @@
       <li>이 <code>data1</code>을 <code>method2(data1)</code>처럼 넘기면, <code>method2</code>의 매개변수(<code>data2</code>)도 같은 참조값을 복사받아 <strong>같은 힙 객체를 함께 가리키게</strong> 된다.</li>
       <li><code>method1</code>이 끝나 <code>data1</code>이 스택에서 사라지고, 그 인스턴스를 가리키는 다른 변수도 전혀 없다면 — 힙에 남은 그 객체는 아무도 찾아갈 수 없는 미아가 된다. 자바는 이런 객체를 <strong>가비지 컬렉션(GC)</strong>으로 자동 회수한다(개발자가 직접 메모리를 해제해야 했던 C 같은 언어와 대비되는 지점).</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 262" role="img" aria-label="스택에 쌓인 method1의 data1과 method2의 data2가 힙에 있는 같은 Data 인스턴스를 가리키는 구조">
+        <rect class="frame" x="1" y="1" width="248" height="260" rx="10" />
+        <text class="title" x="16" y="27">스택 영역</text>
+        <rect class="tone-b soft" x="16" y="42" width="218" height="62" rx="6" /><text x="28" y="78">method2()</text>
+        <rect class="frame" x="142" y="54" width="80" height="38" rx="6" /><text class="mid" x="182" y="78">data2</text>
+        <rect class="tone-b soft" x="16" y="112" width="218" height="62" rx="6" /><text x="28" y="148">method1()</text>
+        <rect class="frame" x="142" y="124" width="80" height="38" rx="6" /><text class="mid" x="182" y="148">data1</text>
+        <rect class="tone-b soft" x="16" y="182" width="218" height="62" rx="6" /><text x="28" y="218">main()</text>
+
+        <rect class="frame" x="301" y="1" width="178" height="260" rx="10" />
+        <text class="title" x="316" y="27">힙 영역</text>
+        <rect class="tone-a soft" x="330" y="73" width="134" height="70" rx="6" />
+        <text class="mid" x="397" y="103">Data</text><text class="muted mid" x="397" y="125">인스턴스</text>
+
+        <path class="axis" d="M222 73 L323 95 M315 88 L323 95 L313 98" />
+        <path class="axis" d="M222 143 L323 121 M313 118 L323 121 L315 128" />
+      </svg>
+      <figcaption><code>method2(data1)</code>를 실행하는 동안 — 참조값만 복사되고 객체는 하나다</figcaption>
+    </figure>
 
     <h2>static 변수가 필요한 이유 — 객체 수 세기 실패담</h2>
     <ul>
@@ -65,6 +85,27 @@
 new Data3("A");
 new Data3("B");
 System.out.println(Data3.count); // 2</code></pre>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 232" role="img" aria-label="힙에는 name을 따로 가진 Data3 인스턴스가 두 개 있고, 메서드 영역의 static 영역에는 두 인스턴스가 공유하는 count가 하나만 있는 구조">
+        <rect class="frame" x="1" y="1" width="208" height="230" rx="10" />
+        <text class="title" x="16" y="27">메서드 영역</text>
+        <rect class="frame" x="16" y="42" width="178" height="52" rx="6" /><text class="mid" x="105" y="73">Data3 클래스 정보</text>
+        <rect class="frame" x="16" y="104" width="178" height="112" rx="6" />
+        <text class="muted" x="28" y="128">static 영역</text>
+        <rect class="tone-b" x="36" y="142" width="138" height="50" rx="6" /><text class="on-tone mid" x="105" y="172">count = 2</text>
+
+        <rect class="frame" x="281" y="1" width="198" height="230" rx="10" />
+        <text class="title" x="296" y="27">힙 영역</text>
+        <rect class="tone-a soft" x="296" y="42" width="168" height="82" rx="6" />
+        <text class="muted" x="308" y="66">Data3 인스턴스</text><text x="308" y="100">name = "A"</text>
+        <rect class="tone-a soft" x="296" y="134" width="168" height="82" rx="6" />
+        <text class="muted" x="308" y="158">Data3 인스턴스</text><text x="308" y="192">name = "B"</text>
+
+        <path class="axis" d="M296 88 L181 154 M187 145 L181 154 L192 154" />
+        <path class="axis" d="M296 175 L181 171 M190 166 L181 171 L190 177" />
+      </svg>
+      <figcaption>위 코드를 실행한 뒤 — <code>name</code>은 인스턴스마다, <code>count</code>는 클래스에 하나</figcaption>
+    </figure>
 
     <h2>static 메서드</h2>
     <ul>

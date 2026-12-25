@@ -57,6 +57,28 @@ class Driver {
         car.offEngine();
     }
 }</code></pre>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 248" role="img" aria-label="분리 전에는 Driver가 K3Car와 Model3Car를 직접 알고, 분리 후에는 Driver가 Car 인터페이스만 알고 K3Car와 Model3Car가 Car를 구현하는 구조 비교">
+        <rect class="frame" x="1" y="1" width="228" height="246" rx="10" />
+        <text class="title" x="16" y="27">분리 전 — 구현을 안다</text>
+        <rect class="frame" x="55" y="44" width="120" height="40" rx="6" /><text class="mid" x="115" y="69">Driver</text>
+        <rect class="tone-b soft" x="14" y="190" width="96" height="40" rx="6" /><text class="mid" x="62" y="215">K3Car</text>
+        <rect class="tone-b soft" x="120" y="190" width="96" height="40" rx="6" /><text class="mid" x="168" y="215">Model3Car</text>
+        <path class="axis" d="M97 84 L64 183 M61 173 L64 183 L72 177" />
+        <path class="axis" d="M133 84 L166 183 M158 177 L166 183 L169 173" />
+
+        <rect class="frame" x="251" y="1" width="228" height="246" rx="10" />
+        <text class="title" x="266" y="27">분리 후 — 역할만 안다</text>
+        <rect class="frame" x="305" y="44" width="120" height="40" rx="6" /><text class="mid" x="365" y="69">Driver</text>
+        <rect class="tone-a" x="295" y="114" width="140" height="40" rx="6" /><text class="on-tone mid" x="365" y="139">Car 인터페이스</text>
+        <rect class="tone-b soft" x="264" y="190" width="96" height="40" rx="6" /><text class="mid" x="312" y="215">K3Car</text>
+        <rect class="tone-b soft" x="370" y="190" width="96" height="40" rx="6" /><text class="mid" x="418" y="215">Model3Car</text>
+        <path class="axis" d="M365 84 V108 M359 100 L365 108 L371 100" />
+        <path class="axis" d="M314 190 L330 160 M321 165 L330 160 L331 170" />
+        <path class="axis" d="M416 190 L400 160 M399 170 L400 160 L409 165" />
+      </svg>
+      <figcaption>화살표는 "상대를 안다"는 방향 — 분리 후 <code>Driver</code>는 구현체를 모른다</figcaption>
+    </figure>
 
     <h2>OCP 원칙 — 확장에는 열려있고 변경에는 닫혀있다</h2>
     <ul>

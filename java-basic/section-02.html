@@ -38,6 +38,29 @@ Data dataB = dataA;   // 참조값만 복사 — 같은 인스턴스를 가리�
 dataB.value = 20;
 
 System.out.println(dataA.value); // 20 (dataA로 봐도 바뀐 값)</code></pre>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 188" role="img" aria-label="기본형 대입은 값 10이 복사되어 a와 b가 독립되고, 참조형 대입은 참조값이 복사되어 dataA와 dataB가 같은 Data 인스턴스를 가리키는 비교">
+        <rect class="frame" x="1" y="1" width="168" height="186" rx="10" />
+        <text class="title" x="16" y="27">기본형 — 값 복사</text>
+        <text x="28" y="73">a</text>
+        <rect class="tone-a soft" x="50" y="48" width="76" height="40" rx="6" /><text class="mid" x="88" y="73">10</text>
+        <path class="axis" d="M88 92 V124 M82 116 L88 124 L94 116" /><text class="muted" x="100" y="113">복사</text>
+        <text x="28" y="153">b</text>
+        <rect class="tone-a soft" x="50" y="128" width="76" height="40" rx="6" /><text class="mid" x="88" y="153">10</text>
+
+        <rect class="frame" x="183" y="1" width="296" height="186" rx="10" />
+        <text class="title" x="198" y="27">참조형 — 참조값 복사</text>
+        <text x="198" y="73">dataA</text>
+        <rect class="tone-b soft" x="246" y="48" width="76" height="40" rx="6" /><text class="mid" x="284" y="73">참조값</text>
+        <path class="axis" d="M284 92 V124 M278 116 L284 124 L290 116" /><text class="muted" x="296" y="113">복사</text>
+        <text x="198" y="153">dataB</text>
+        <rect class="tone-b soft" x="246" y="128" width="76" height="40" rx="6" /><text class="mid" x="284" y="153">참조값</text>
+        <rect class="tone-a soft" x="374" y="75" width="92" height="66" rx="6" /><text class="muted mid" x="420" y="101">Data</text><text class="mid" x="420" y="125">value = 20</text>
+        <path class="axis" d="M322 68 L367 94 M357 95 L367 94 L363 85" />
+        <path class="axis" d="M322 148 L367 122 M363 131 L367 122 L357 121" />
+      </svg>
+      <figcaption>기본형은 값이 두 개가 되고, 참조형은 객체 하나를 함께 가리킨다</figcaption>
+    </figure>
 
     <h2>메서드 호출도 결국 값의 복사</h2>
     <ul>

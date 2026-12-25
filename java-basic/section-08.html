@@ -54,6 +54,23 @@ Constant.MAX_USERS // 클래스명으로 직접 접근</code></pre>
     <pre><code>final Data data = new Data();
 data.value = 10;     // OK — 객체 내부 값 변경
 data = new Data();   // 컴파일 오류 — 참조 대상 자체를 바꾸려 함</code></pre>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 184" role="img" aria-label="final 변수 data가 가리키는 Data 인스턴스의 value는 바꿀 수 있지만, data가 새 Data 인스턴스를 가리키게 바꾸면 컴파일 오류가 나는 구조">
+        <rect class="tone-b soft" x="1" y="14" width="130" height="60" rx="6" />
+        <text class="title mid" x="66" y="39">final data</text><text class="muted mid" x="66" y="61">참조값 고정</text>
+        <rect class="tone-a soft" x="300" y="1" width="179" height="86" rx="6" />
+        <text class="muted mid" x="389" y="26">Data 인스턴스</text><text class="title mid" x="389" y="50">value = 10</text><text class="muted mid" x="389" y="73">값은 바꿀 수 있다</text>
+        <text class="muted mid" x="215" y="34">가리킨다</text>
+        <path class="axis" d="M131 44 H294 M286 38 L294 44 L286 50" />
+
+        <rect class="axis" x="300" y="117" width="179" height="54" rx="6" stroke-dasharray="5 4" /><text class="muted mid" x="389" y="149">다른 Data 인스턴스</text>
+        <path class="axis" d="M66 74 V144 H294" stroke-dasharray="5 4" />
+        <path class="axis" d="M286 138 L294 144 L286 150 M173 137 L187 151 M187 137 L173 151" />
+        <text class="muted mid" x="180" y="126">data = new Data()</text>
+        <text class="title mid" x="180" y="173">컴파일 오류</text>
+      </svg>
+      <figcaption><code>final</code>이 잠그는 것은 화살표(참조값)이지 객체 안의 값이 아니다</figcaption>
+    </figure>
 
     <h2>final을 실무에서 쓰는 이유</h2>
     <ul>

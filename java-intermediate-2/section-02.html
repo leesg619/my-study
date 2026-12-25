@@ -160,6 +160,24 @@ Animal animal = printAndReturnWildcard(dogBox); // Animal로만 받을 수 있�
       <li>하한은 와일드카드에서만 쓸 수 있다. 타입 매개변수를 선언할 때 <code>&lt;T super Animal&gt;</code>처럼 쓸 수는 없다.</li>
     </ul>
 
+    <figure class="diagram">
+      <svg viewBox="0 0 480 208" role="img" aria-label="Object, Animal, Dog와 Cat 상속 구조에서 ? extends Animal은 Animal과 그 자식을, ? super Animal은 Animal과 그 부모를 받는 범위 비교">
+        <text class="title mid" x="110" y="17">Box&lt;? extends Animal&gt;</text>
+        <text class="title mid" x="370" y="17">Box&lt;? super Animal&gt;</text>
+        <path class="axis" d="M110 72 V102 M110 138 V153 M55 168 V153 H165 V168" />
+        <rect class="frame" x="68" y="36" width="84" height="36" rx="6" /><text class="muted mid" x="110" y="59">Object</text>
+        <rect class="tone-a" x="68" y="102" width="84" height="36" rx="6" /><text class="on-tone mid" x="110" y="125">Animal</text>
+        <rect class="tone-a" x="13" y="168" width="84" height="36" rx="6" /><text class="on-tone mid" x="55" y="191">Dog</text>
+        <rect class="tone-a" x="123" y="168" width="84" height="36" rx="6" /><text class="on-tone mid" x="165" y="191">Cat</text>
+        <path class="axis" d="M370 72 V102 M370 138 V153 M315 168 V153 H425 V168" />
+        <rect class="tone-a" x="328" y="36" width="84" height="36" rx="6" /><text class="on-tone mid" x="370" y="59">Object</text>
+        <rect class="tone-a" x="328" y="102" width="84" height="36" rx="6" /><text class="on-tone mid" x="370" y="125">Animal</text>
+        <rect class="frame" x="273" y="168" width="84" height="36" rx="6" /><text class="muted mid" x="315" y="191">Dog</text>
+        <rect class="frame" x="383" y="168" width="84" height="36" rx="6" /><text class="muted mid" x="425" y="191">Cat</text>
+      </svg>
+      <figcaption>진한 타입의 Box만 받는다</figcaption>
+    </figure>
+
     <h2>타입 이레이저</h2>
     <ul>
       <li><strong>이레이저(eraser) = 지우개</strong>. 제네릭은 <strong>컴파일 시점에만 존재</strong>하고, 컴파일이 끝나면 타입 정보가 지워진다. <code>.java</code>에는 타입 매개변수가 있지만 <code>.class</code>에는 없다.</li>

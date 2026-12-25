@@ -75,10 +75,10 @@ new BatchProcessor(new MyLinkedList&lt;&gt;()).logic(50_000);</code></pre>
         <tr><th></th><th>컴파일 타임</th><th>런타임</th></tr>
       </thead>
       <tbody>
-        <tr><td>언제</td><td>코드를 컴파일하는 시점</td><td>프로그램이 실행되는 시점</td></tr>
-        <tr><td>보는 것</td><td>소스 코드의 클래스·인터페이스 관계</td><td>실제 인스턴스의 참조 관계</td></tr>
-        <tr><td>성격</td><td>정적 — 실행하지 않아도 알 수 있다</td><td>동적 — 실행 중에 달라질 수 있다</td></tr>
-        <tr><td><code>BatchProcessor</code></td><td><code>MyList</code>에 의존</td><td><code>MyArrayList</code> 또는 <code>MyLinkedList</code> 인스턴스를 참조</td></tr>
+        <tr><th scope="row">언제</th><td>코드를 컴파일하는 시점</td><td>프로그램이 실행되는 시점</td></tr>
+        <tr><th scope="row">보는 것</th><td>소스 코드의 클래스·인터페이스 관계</td><td>실제 인스턴스의 참조 관계</td></tr>
+        <tr><th scope="row">성격</th><td>정적 — 실행하지 않아도 알 수 있다</td><td>동적 — 실행 중에 달라질 수 있다</td></tr>
+        <tr><th scope="row"><code>BatchProcessor</code></th><td><code>MyList</code>에 의존</td><td><code>MyArrayList</code> 또는 <code>MyLinkedList</code> 인스턴스를 참조</td></tr>
       </tbody>
     </table>
     <ul>
@@ -89,6 +89,27 @@ new BatchProcessor(new MyLinkedList&lt;&gt;()).logic(50_000);</code></pre>
       <li><strong>결정을 미래로 미룬다</strong>: 메서드 매개변수(값), 제네릭(타입), DI(구현체)는 모두 같은 발상이다. 지금 정적으로 정하지 않고, 변하는 부분을 나중에 결정하게 해서 재사용성과 유연성을 높인다.</li>
     </ul>
 
+    <figure class="diagram">
+      <svg viewBox="0 0 480 268" role="img" aria-label="컴파일 타임에는 BatchProcessor와 두 구현체가 모두 MyList 인터페이스를 가리키고, 런타임에는 BatchProcessor가 생성자로 주입받은 MyArrayList 또는 MyLinkedList 인스턴스를 참조하는 구조">
+        <text class="title" x="0" y="17">컴파일 타임 — 코드가 아는 것</text>
+        <rect class="tone-a soft" x="1" y="57" width="130" height="38" rx="6" /><text class="mid" x="66" y="81">BatchProcessor</text>
+        <rect class="tone-b soft" x="174" y="57" width="130" height="38" rx="6" /><text class="mid" x="239" y="81">MyList</text>
+        <rect class="tone-a soft" x="349" y="30" width="130" height="38" rx="6" /><text class="mid" x="414" y="54">MyArrayList</text>
+        <rect class="tone-a soft" x="349" y="84" width="130" height="38" rx="6" /><text class="mid" x="414" y="108">MyLinkedList</text>
+        <path class="axis" d="M135 76 H169 M163 71 L170 76 L163 81" />
+        <path class="axis" d="M346 49 H328 V69 H309 M315 64 L308 69 L315 74" />
+        <path class="axis" d="M346 103 H328 V84 H309 M315 79 L308 84 L315 89" />
+        <text class="muted mid" x="239" y="114">인터페이스</text>
+        <text class="title" x="0" y="160">런타임 — 실제로 참조하는 것</text>
+        <rect class="tone-a soft" x="1" y="200" width="130" height="38" rx="6" /><text class="mid" x="66" y="224">BatchProcessor</text>
+        <rect class="tone-a" x="349" y="173" width="130" height="38" rx="6" /><text class="on-tone mid" x="414" y="197">MyArrayList</text>
+        <rect class="frame" x="349" y="227" width="130" height="38" rx="6" /><text class="mid" x="414" y="251">MyLinkedList</text>
+        <path class="axis" d="M135 219 H170 V192 H344 M338 187 L345 192 L338 197" /><text class="mid" x="257" y="184">생성자로 주입</text>
+        <path class="axis" stroke-dasharray="5 4" d="M170 219 V246 H344" /><text class="muted mid" x="257" y="238">또는</text>
+      </svg>
+      <figcaption>코드는 MyList만 알고, 구현체는 밖에서 정한다</figcaption>
+    </figure>
+
     <h2>직접 만든 리스트의 성능 비교</h2>
     <p>같은 코드에 구현체만 주입해서 앞·중간·뒤 추가, 인덱스 조회, 검색을 측정했다. 추상화 덕분에 측정 코드를 재사용할 수 있다.</p>
     <table>
@@ -96,11 +117,11 @@ new BatchProcessor(new MyLinkedList&lt;&gt;()).logic(50_000);</code></pre>
         <tr><th>연산</th><th>MyArrayList 이론</th><th>MyLinkedList 이론</th><th>실제 측정</th></tr>
       </thead>
       <tbody>
-        <tr><td>앞에 추가</td><td><code>O(n)</code></td><td><code>O(1)</code></td><td>연결 리스트 압승</td></tr>
-        <tr><td>중간 추가</td><td><code>O(n)</code></td><td><code>O(n)</code></td><td>배열 리스트가 약간 빠름</td></tr>
-        <tr><td>뒤에 추가</td><td><code>O(1)</code></td><td><code>O(n)</code></td><td>배열 리스트 압승</td></tr>
-        <tr><td>인덱스 조회</td><td><code>O(1)</code></td><td><code>O(n)</code></td><td>배열 리스트는 어디든 즉시, 연결 리스트는 뒤로 갈수록 느림</td></tr>
-        <tr><td>검색</td><td><code>O(n)</code></td><td><code>O(n)</code></td><td>배열 리스트가 수 배 빠름</td></tr>
+        <tr><th scope="row">앞에 추가</th><td><code>O(n)</code></td><td><code>O(1)</code></td><td>연결 리스트 압승</td></tr>
+        <tr><th scope="row">중간 추가</th><td><code>O(n)</code></td><td><code>O(n)</code></td><td>배열 리스트가 약간 빠름</td></tr>
+        <tr><th scope="row">뒤에 추가</th><td><code>O(1)</code></td><td><code>O(n)</code></td><td>배열 리스트 압승</td></tr>
+        <tr><th scope="row">인덱스 조회</th><td><code>O(1)</code></td><td><code>O(n)</code></td><td>배열 리스트는 어디든 즉시, 연결 리스트는 뒤로 갈수록 느림</td></tr>
+        <tr><th scope="row">검색</th><td><code>O(n)</code></td><td><code>O(n)</code></td><td>배열 리스트가 수 배 빠름</td></tr>
       </tbody>
     </table>
     <ul>
@@ -131,17 +152,32 @@ new BatchProcessor(new MyLinkedList&lt;&gt;()).logic(50_000);</code></pre>
       <li>인덱스 조회 시 위치에 따라 앞이나 뒤 중 가까운 쪽에서 출발한다. 그래도 중간은 오래 걸리는 <code>O(n)</code>이다.</li>
     </ul>
 
+    <figure class="diagram">
+      <svg viewBox="0 0 480 112" role="img" aria-label="A, B, C 노드가 next와 prev로 양방향 연결되고 first는 A를, last는 C를 가리키는 이중 연결 리스트">
+        <text class="mid" x="65" y="15">first</text><path class="axis" d="M65 22 V47 M60 41 L65 48 L70 41" />
+        <text class="mid" x="415" y="15">last</text><path class="axis" d="M415 22 V47 M410 41 L415 48 L420 41" />
+        <rect class="tone-a soft" x="20" y="52" width="90" height="48" rx="6" /><text class="title mid" x="65" y="81">A</text>
+        <rect class="tone-a soft" x="195" y="52" width="90" height="48" rx="6" /><text class="title mid" x="240" y="81">B</text>
+        <rect class="tone-a soft" x="370" y="52" width="90" height="48" rx="6" /><text class="title mid" x="415" y="81">C</text>
+        <path class="axis" d="M114 66 H190 M184 61 L191 66 L184 71" /><text class="muted mid" x="152" y="58">next</text>
+        <path class="axis" d="M191 86 H115 M121 81 L114 86 L121 91" /><text class="muted mid" x="152" y="106">prev</text>
+        <path class="axis" d="M289 66 H365 M359 61 L366 66 L359 71" /><text class="muted mid" x="327" y="58">next</text>
+        <path class="axis" d="M366 86 H290 M296 81 L289 86 L296 91" /><text class="muted mid" x="327" y="106">prev</text>
+      </svg>
+      <figcaption>last가 있어서 뒤쪽 추가·삭제도 바로 한다</figcaption>
+    </figure>
+
     <h2>자바 리스트의 성능과 선택 기준</h2>
     <table>
       <thead>
         <tr><th>연산</th><th>ArrayList</th><th>LinkedList</th></tr>
       </thead>
       <tbody>
-        <tr><td>앞에 추가·삭제</td><td><code>O(n)</code> — 고속 복사로 완화</td><td><code>O(1)</code> — 가장 빠름</td></tr>
-        <tr><td>중간 추가·삭제</td><td><code>O(n)</code> — 고속 복사 덕분에 실제론 훨씬 빠름</td><td><code>O(n)</code> — 찾아가는 데 오래 걸림</td></tr>
-        <tr><td>뒤에 추가·삭제</td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
-        <tr><td>인덱스 조회</td><td><code>O(1)</code></td><td><code>O(n)</code></td></tr>
-        <tr><td>검색</td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+        <tr><th scope="row">앞에 추가·삭제</th><td><code>O(n)</code> — 고속 복사로 완화</td><td><code>O(1)</code> — 가장 빠름</td></tr>
+        <tr><th scope="row">중간 추가·삭제</th><td><code>O(n)</code> — 고속 복사 덕분에 실제론 훨씬 빠름</td><td><code>O(n)</code> — 찾아가는 데 오래 걸림</td></tr>
+        <tr><th scope="row">뒤에 추가·삭제</th><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+        <tr><th scope="row">인덱스 조회</th><td><code>O(1)</code></td><td><code>O(n)</code></td></tr>
+        <tr><th scope="row">검색</th><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
       </tbody>
     </table>
     <ul>

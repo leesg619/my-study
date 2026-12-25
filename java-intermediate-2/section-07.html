@@ -74,9 +74,9 @@ static int hashIndex(int value) {
         <tr><th>용어</th><th>의미</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>해시 함수</strong></td><td>임의 길이의 데이터를 받아 고정 길이의 해시 값으로 바꾸는 함수. 같은 입력엔 항상 같은 출력, 다른 입력이 같은 출력을 낼 수도 있다(충돌).</td></tr>
-        <tr><td><strong>해시 코드</strong></td><td>데이터를 대표하는 값. 보통 해시 함수로 만든다. <code>"A"</code> → 65.</td></tr>
-        <tr><td><strong>해시 인덱스</strong></td><td>데이터의 저장 위치. 보통 해시 코드를 배열 크기로 나눈 나머지.</td></tr>
+        <tr><th scope="row"><strong>해시 함수</strong></th><td>임의 길이의 데이터를 받아 고정 길이의 해시 값으로 바꾸는 함수. 같은 입력엔 항상 같은 출력, 다른 입력이 같은 출력을 낼 수도 있다(충돌).</td></tr>
+        <tr><th scope="row"><strong>해시 코드</strong></th><td>데이터를 대표하는 값. 보통 해시 함수로 만든다. <code>"A"</code> → 65.</td></tr>
+        <tr><th scope="row"><strong>해시 인덱스</strong></th><td>데이터의 저장 위치. 보통 해시 코드를 배열 크기로 나눈 나머지.</td></tr>
       </tbody>
     </table>
     <ul>
@@ -136,15 +136,36 @@ static int hashIndex(int value) {
       <li><strong><code>hashCode()</code>는 위치를 찾고, <code>equals()</code>는 그 위치에서 진짜 같은 값인지 최종 확인한다.</strong> 버킷의 <code>contains()</code> 내부에서 <code>equals()</code>가 호출된다.</li>
       <li>값이 하나만 있어도 <code>equals()</code>가 필요하다. 해시 인덱스가 같다고 같은 데이터라는 보장이 없다 — 강의 예제(버킷 10개)의 <code>hi</code>와 <code>JPA</code>는 같은 0번 버킷에 들어간다.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 32 480 184" role="img" aria-label="JPA를 찾을 때 먼저 hashCode로 0번 버킷을 찾고, 그 버킷에 있는 hi와 JPA를 equals로 비교해 같은 값을 찾는 두 단계">
+        <text class="muted mid" x="40" y="50">찾는 값</text>
+        <rect class="tone-b soft" x="0" y="60" width="80" height="40" rx="6" /><text class="title mid" x="40" y="85">JPA</text>
+        <text class="mid" x="140" y="70">① hashCode</text>
+        <path class="axis" d="M84 80 H193 M187 75 L194 80 L187 85" />
+        <text class="muted mid" x="222" y="50">버킷</text>
+        <rect class="tone-b soft" x="200" y="62" width="44" height="36" rx="4" /><text class="mid" x="222" y="85">0</text>
+        <rect class="frame" x="200" y="100" width="44" height="36" rx="4" /><text class="muted mid" x="222" y="123">1</text>
+        <rect class="frame" x="200" y="138" width="44" height="36" rx="4" /><text class="muted mid" x="222" y="161">⋮</text>
+        <rect class="frame" x="200" y="176" width="44" height="36" rx="4" /><text class="muted mid" x="222" y="199">9</text>
+        <text class="mid" x="374" y="50">② equals로 하나씩 비교</text>
+        <path class="axis" d="M248 80 H274 M372 80 H384" />
+        <rect class="frame" x="276" y="60" width="94" height="40" rx="6" /><text class="mid" x="323" y="85">hi</text>
+        <rect class="tone-a" x="386" y="60" width="94" height="40" rx="6" /><text class="on-tone mid" x="433" y="85">JPA</text>
+        <text class="muted mid" x="323" y="121">다르다</text>
+        <text class="title mid" x="433" y="121">같다 → 찾음</text>
+      </svg>
+      <figcaption>위치는 hashCode로 찾고, 확인은 equals로 한다</figcaption>
+    </figure>
+
     <table>
       <thead>
         <tr><th>구현 상태</th><th>같은 id의 두 객체 저장</th><th>새 객체로 검색</th><th>이유</th></tr>
       </thead>
       <tbody>
-        <tr><td>둘 다 없음</td><td>중복 저장</td><td>실패</td><td>참조값이 다르니 해시 코드가 달라 다른 버킷으로 간다</td></tr>
-        <tr><td><code>hashCode</code>만</td><td>중복 저장</td><td>실패</td><td>같은 버킷엔 가지만 <code>equals</code>가 참조값으로 비교해 다른 객체로 본다</td></tr>
-        <tr><td><code>equals</code>만</td><td>대개 중복 저장</td><td>대개 실패</td><td>해시 코드가 달라 엉뚱한 버킷을 찾아 비교 자체를 못 한다</td></tr>
-        <tr><td><strong>둘 다 구현</strong></td><td><strong>중복 거부</strong></td><td><strong>성공</strong></td><td>같은 버킷을 찾고, <code>equals</code>로 같은 값임을 확인한다</td></tr>
+        <tr><th scope="row">둘 다 없음</th><td>중복 저장</td><td>실패</td><td>참조값이 다르니 해시 코드가 달라 다른 버킷으로 간다</td></tr>
+        <tr><th scope="row"><code>hashCode</code>만</th><td>중복 저장</td><td>실패</td><td>같은 버킷엔 가지만 <code>equals</code>가 참조값으로 비교해 다른 객체로 본다</td></tr>
+        <tr><th scope="row"><code>equals</code>만</th><td>대개 중복 저장</td><td>대개 실패</td><td>해시 코드가 달라 엉뚱한 버킷을 찾아 비교 자체를 못 한다</td></tr>
+        <tr><th scope="row"><strong>둘 다 구현</strong></th><td><strong>중복 거부</strong></td><td><strong>성공</strong></td><td>같은 버킷을 찾고, <code>equals</code>로 같은 값임을 확인한다</td></tr>
       </tbody>
     </table>
     <ul>

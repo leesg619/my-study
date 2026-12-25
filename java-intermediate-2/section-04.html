@@ -43,6 +43,21 @@ while (x != null) {       // 모든 노드 탐색
       <li>핵심은 <code>x = x.next</code>. 참조를 따라 한 칸씩 옮겨 가다 <code>null</code>을 만나면 끝난다.</li>
       <li>처음엔 머릿속으로만 따라가기 어렵다 → <strong>종이에 그림을 그려 보면</strong> 이해가 쉽다. 이 구조를 넘어야 트리, 그래프 같은 다음 자료 구조로 나아갈 수 있다.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 76" role="img" aria-label="first가 A 노드를 가리키고, A의 next는 B 노드, B의 next는 C 노드를 가리키며, C의 next는 null인 연결 구조">
+        <text class="muted mid" x="87" y="17">item</text><text class="muted mid" x="142" y="17">next</text>
+        <text x="0" y="55">first</text>
+        <path class="axis" d="M36 50 H59 M53 45 L60 50 L53 55" />
+        <rect class="tone-a soft" x="62" y="28" width="50" height="44" rx="6" /><text class="title mid" x="87" y="55">A</text>
+        <rect class="frame" x="112" y="28" width="60" height="44" rx="6" /><path class="axis" d="M142 50 H209 M203 45 L210 50 L203 55" /><circle class="tone-c" cx="142" cy="50" r="4" />
+        <rect class="tone-a soft" x="212" y="28" width="50" height="44" rx="6" /><text class="title mid" x="237" y="55">B</text>
+        <rect class="frame" x="262" y="28" width="60" height="44" rx="6" /><path class="axis" d="M292 50 H359 M353 45 L360 50 L353 55" /><circle class="tone-c" cx="292" cy="50" r="4" />
+        <rect class="tone-a soft" x="362" y="28" width="50" height="44" rx="6" /><text class="title mid" x="387" y="55">C</text>
+        <rect class="frame" x="412" y="28" width="60" height="44" rx="6" /><text class="muted mid" x="442" y="55">null</text>
+      </svg>
+      <figcaption>x = x.next는 화살표를 따라 한 칸 옮겨 가는 것</figcaption>
+    </figure>
+
     <h3>기본 연산 만들어 보기</h3>
     <pre><code>private static Node getLastNode(Node node) {
     Node x = node;
@@ -106,10 +121,10 @@ private static void add(Node node, Object param) {
         <tr><th>작업</th><th>방법</th><th>빅오</th></tr>
       </thead>
       <tbody>
-        <tr><td>맨 앞 추가</td><td>새 노드의 <code>next</code> → 기존 <code>first</code>, <code>first</code> → 새 노드</td><td><code>O(1)</code></td></tr>
-        <tr><td>맨 앞 삭제</td><td><code>first</code> → 다음 노드, 지운 노드의 필드는 <code>null</code></td><td><code>O(1)</code></td></tr>
-        <tr><td>중간 추가</td><td><strong>직전 노드</strong>를 찾은 뒤, 새 노드의 <code>next</code> → 직전의 <code>next</code>, 직전의 <code>next</code> → 새 노드</td><td>찾기 <code>O(n)</code> + 연결 <code>O(1)</code></td></tr>
-        <tr><td>중간 삭제</td><td>직전 노드의 <code>next</code> → 지울 노드의 <code>next</code></td><td>찾기 <code>O(n)</code> + 연결 <code>O(1)</code></td></tr>
+        <tr><th scope="row">맨 앞 추가</th><td>새 노드의 <code>next</code> → 기존 <code>first</code>, <code>first</code> → 새 노드</td><td><code>O(1)</code></td></tr>
+        <tr><th scope="row">맨 앞 삭제</th><td><code>first</code> → 다음 노드, 지운 노드의 필드는 <code>null</code></td><td><code>O(1)</code></td></tr>
+        <tr><th scope="row">중간 추가</th><td><strong>직전 노드</strong>를 찾은 뒤, 새 노드의 <code>next</code> → 직전의 <code>next</code>, 직전의 <code>next</code> → 새 노드</td><td>찾기 <code>O(n)</code> + 연결 <code>O(1)</code></td></tr>
+        <tr><th scope="row">중간 삭제</th><td>직전 노드의 <code>next</code> → 지울 노드의 <code>next</code></td><td>찾기 <code>O(n)</code> + 연결 <code>O(1)</code></td></tr>
       </tbody>
     </table>
     <pre><code>public void add(int index, Object e) {
@@ -145,17 +160,40 @@ public Object remove(int index) {
       <li>배열은 쉬프트 때문에 전체 데이터가 움직이지만, 연결 리스트는 관련된 참조만 살짝 바꾼다. 나머지 노드는 무슨 일이 있었는지 모른다.</li>
     </ul>
 
+    <figure class="diagram">
+      <svg viewBox="0 0 480 300" role="img" aria-label="중간 추가는 새 노드의 next를 B에 먼저 연결한 뒤 직전 노드의 next를 새 노드로 바꾸고, 중간 삭제는 직전 노드의 next를 지울 노드의 다음 노드로 바꾸는 그림">
+        <text class="title" x="0" y="17">중간 추가 — A와 B 사이에 X 넣기</text>
+        <rect class="tone-a soft" x="30" y="34" width="100" height="40" rx="6" /><text class="mid" x="80" y="59">A (직전)</text>
+        <rect class="tone-a soft" x="350" y="34" width="100" height="40" rx="6" /><text class="mid" x="400" y="59">B</text>
+        <rect class="tone-b soft" x="190" y="104" width="100" height="40" rx="6" /><text class="mid" x="240" y="129">X (새 노드)</text>
+        <path class="axis" stroke-dasharray="5 4" d="M134 54 H346" />
+        <path class="axis" d="M294 124 H400 V79 M395 85 L400 78 L405 85" />
+        <text class="muted mid" x="348" y="143">① X.next</text>
+        <path class="axis" d="M80 78 V124 H185 M179 119 L186 124 L179 129" />
+        <text class="muted mid" x="130" y="143">② prev.next</text>
+
+        <text class="title" x="0" y="187">중간 삭제 — A와 B 사이의 X 빼기</text>
+        <rect class="tone-a soft" x="30" y="204" width="100" height="40" rx="6" /><text class="mid" x="80" y="229">A (직전)</text>
+        <rect class="tone-b soft" x="190" y="204" width="100" height="40" rx="6" /><text class="mid" x="240" y="229">X (삭제)</text>
+        <rect class="tone-a soft" x="350" y="204" width="100" height="40" rx="6" /><text class="mid" x="400" y="229">B</text>
+        <path class="axis" stroke-dasharray="5 4" d="M134 224 H186 M294 224 H346" />
+        <path class="axis" d="M80 248 V272 H400 V249 M395 255 L400 248 L405 255" />
+        <text class="muted mid" x="240" y="291">prev.next</text>
+      </svg>
+      <figcaption>점선은 끊어지는 연결. A와 B는 제자리에 있고 참조만 바뀐다</figcaption>
+    </figure>
+
     <h2>배열 리스트 vs 연결 리스트</h2>
     <table>
       <thead>
         <tr><th>연산</th><th>배열 리스트</th><th>연결 리스트</th></tr>
       </thead>
       <tbody>
-        <tr><td>인덱스 조회</td><td><code>O(1)</code></td><td><code>O(n)</code></td></tr>
-        <tr><td>검색</td><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
-        <tr><td>앞에 추가·삭제</td><td><code>O(n)</code> (쉬프트)</td><td><code>O(1)</code></td></tr>
-        <tr><td>뒤에 추가·삭제</td><td><code>O(1)</code></td><td><code>O(n)</code> (마지막 노드까지 탐색)</td></tr>
-        <tr><td>중간에 추가·삭제</td><td><code>O(n)</code> (쉬프트)</td><td><code>O(n)</code> (탐색)</td></tr>
+        <tr><th scope="row">인덱스 조회</th><td><code>O(1)</code></td><td><code>O(n)</code></td></tr>
+        <tr><th scope="row">검색</th><td><code>O(n)</code></td><td><code>O(n)</code></td></tr>
+        <tr><th scope="row">앞에 추가·삭제</th><td><code>O(n)</code> (쉬프트)</td><td><code>O(1)</code></td></tr>
+        <tr><th scope="row">뒤에 추가·삭제</th><td><code>O(1)</code></td><td><code>O(n)</code> (마지막 노드까지 탐색)</td></tr>
+        <tr><th scope="row">중간에 추가·삭제</th><td><code>O(n)</code> (쉬프트)</td><td><code>O(n)</code> (탐색)</td></tr>
       </tbody>
     </table>
     <ul>

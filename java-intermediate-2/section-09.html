@@ -106,6 +106,35 @@ queue.poll(); // 2</code></pre>
     <ul>
       <li>Double Ended Queue. 앞뒤 어디서든 넣고 뺄 수 있어 스택과 큐의 기능을 모두 포함한다. 데크, 덱 등으로 부른다.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 256" role="img" aria-label="1, 2, 3을 차례로 넣었을 때 스택은 넣은 쪽에서 3이 먼저, 큐는 반대쪽에서 1이 먼저 나오고, 덱은 앞뒤 양쪽에서 넣고 뺄 수 있는 구조 비교">
+        <text class="title" x="0" y="17">Stack — 넣은 쪽으로 다시 뺀다</text>
+        <rect class="frame" x="140" y="28" width="200" height="44" rx="6" />
+        <rect class="tone-a soft" x="147" y="34" width="60" height="32" rx="5" /><text class="mid" x="177" y="55">1</text>
+        <rect class="tone-a soft" x="210" y="34" width="60" height="32" rx="5" /><text class="mid" x="240" y="55">2</text>
+        <rect class="tone-a" x="273" y="34" width="60" height="32" rx="5" /><text class="on-tone mid" x="303" y="55">3</text>
+        <path class="axis" d="M382 40 H347 M353 35 L346 40 L353 45" /><text x="390" y="45">push</text>
+        <path class="axis" d="M346 61 H381 M375 56 L382 61 L375 66" /><text x="390" y="66">pop</text>
+        <text class="title" x="0" y="107">Queue — 뒤로 넣고 앞으로 뺀다</text>
+        <rect class="frame" x="140" y="118" width="200" height="44" rx="6" />
+        <rect class="tone-a" x="147" y="124" width="60" height="32" rx="5" /><text class="on-tone mid" x="177" y="145">1</text>
+        <rect class="tone-a soft" x="210" y="124" width="60" height="32" rx="5" /><text class="mid" x="240" y="145">2</text>
+        <rect class="tone-a soft" x="273" y="124" width="60" height="32" rx="5" /><text class="mid" x="303" y="145">3</text>
+        <path class="axis" d="M134 140 H99 M105 135 L98 140 L105 145" /><text text-anchor="end" x="90" y="145">poll</text>
+        <path class="axis" d="M382 140 H347 M353 135 L346 140 L353 145" /><text x="390" y="145">offer</text>
+        <text class="title" x="0" y="197">Deque — 양쪽에서 넣고 뺀다</text>
+        <rect class="frame" x="140" y="208" width="200" height="44" rx="6" />
+        <rect class="tone-a" x="147" y="214" width="60" height="32" rx="5" /><text class="on-tone mid" x="177" y="235">1</text>
+        <rect class="tone-a soft" x="210" y="214" width="60" height="32" rx="5" /><text class="mid" x="240" y="235">2</text>
+        <rect class="tone-a" x="273" y="214" width="60" height="32" rx="5" /><text class="on-tone mid" x="303" y="235">3</text>
+        <path class="axis" d="M98 220 H133 M127 215 L134 220 L127 225" /><text text-anchor="end" x="90" y="225">offerFirst</text>
+        <path class="axis" d="M134 241 H99 M105 236 L98 241 L105 246" /><text text-anchor="end" x="90" y="246">pollFirst</text>
+        <path class="axis" d="M382 220 H347 M353 215 L346 220 L353 225" /><text x="390" y="225">offerLast</text>
+        <path class="axis" d="M346 241 H381 M375 236 L382 241 L375 246" /><text x="390" y="246">pollLast</text>
+      </svg>
+      <figcaption>1, 2, 3 순서로 넣은 상태. 진한 칸이 먼저 나온다</figcaption>
+    </figure>
+
     <pre><code>Deque&lt;Integer&gt; deque = new ArrayDeque&lt;&gt;();
 deque.offerFirst(1); // [1]
 deque.offerFirst(2); // [2, 1]

@@ -38,11 +38,11 @@
         <tr><th>표기</th><th>이름</th><th>느낌</th><th>예</th></tr>
       </thead>
       <tbody>
-        <tr><td><code>O(1)</code></td><td>상수 시간</td><td>데이터 양과 무관</td><td>배열 인덱스 접근</td></tr>
-        <tr><td><code>O(log n)</code></td><td>로그 시간</td><td>많아져도 거의 안 느려짐</td><td>트리 구조 탐색</td></tr>
-        <tr><td><code>O(n)</code></td><td>선형 시간</td><td>데이터에 비례</td><td>순차 검색</td></tr>
-        <tr><td><code>O(n log n)</code></td><td></td><td><code>O(n)</code>보다 조금 더 느림</td><td>효율적인 정렬</td></tr>
-        <tr><td><code>O(n²)</code></td><td>제곱 시간</td><td>조금만 늘어도 급증</td><td>이중 <code>for</code>문</td></tr>
+        <tr><th scope="row"><code>O(1)</code></th><td>상수 시간</td><td>데이터 양과 무관</td><td>배열 인덱스 접근</td></tr>
+        <tr><th scope="row"><code>O(log n)</code></th><td>로그 시간</td><td>많아져도 거의 안 느려짐</td><td>트리 구조 탐색</td></tr>
+        <tr><th scope="row"><code>O(n)</code></th><td>선형 시간</td><td>데이터에 비례</td><td>순차 검색</td></tr>
+        <tr><th scope="row"><code>O(n log n)</code></th><td></td><td><code>O(n)</code>보다 조금 더 느림</td><td>효율적인 정렬</td></tr>
+        <tr><th scope="row"><code>O(n²)</code></th><td>제곱 시간</td><td>조금만 늘어도 급증</td><td>이중 <code>for</code>문</td></tr>
       </tbody>
     </table>
     <ul>
@@ -56,14 +56,39 @@
       <li>"추가"는 기존 값을 유지한 채 끼워 넣는 것이다. 빈 공간을 만들려면 기존 데이터를 오른쪽으로 밀어야 한다.</li>
       <li><strong>끝에서부터</strong> 밀어야 한다. 앞에서부터 복사하면 다음 칸의 값을 덮어써 버린다.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 196" role="img" aria-label="배열 10, 20, 30, 40의 인덱스 1에 15를 넣기 위해 40, 30, 20을 끝에서부터 차례로 한 칸씩 오른쪽으로 민 뒤 빈자리에 15를 넣는 순서">
+        <text class="muted mid" x="78" y="15">0</text>
+        <text class="muted mid" x="158" y="15">1</text>
+        <text class="muted mid" x="238" y="15">2</text>
+        <text class="muted mid" x="318" y="15">3</text>
+        <text class="muted mid" x="398" y="15">4</text>
+        <rect class="tone-a soft" x="40" y="24" width="76" height="40" rx="5" /><text class="mid" x="78" y="49">10</text>
+        <rect class="tone-a soft" x="120" y="24" width="76" height="40" rx="5" /><text class="mid" x="158" y="49">20</text>
+        <rect class="tone-a soft" x="200" y="24" width="76" height="40" rx="5" /><text class="mid" x="238" y="49">30</text>
+        <rect class="tone-a soft" x="280" y="24" width="76" height="40" rx="5" /><text class="mid" x="318" y="49">40</text>
+        <rect class="frame" x="360" y="24" width="76" height="40" rx="5" /><text class="muted mid" x="398" y="49">빈칸</text>
+        <path class="axis" d="M318 68 L392 121 M384 121 L393 122 L390 113" /><text class="mid" x="372" y="90">①</text>
+        <path class="axis" d="M238 68 L312 121 M304 121 L313 122 L310 113" /><text class="mid" x="292" y="90">②</text>
+        <path class="axis" d="M158 68 L232 121 M224 121 L233 122 L230 113" /><text class="mid" x="212" y="90">③</text>
+        <rect class="tone-a soft" x="40" y="126" width="76" height="40" rx="5" /><text class="mid" x="78" y="151">10</text>
+        <rect class="tone-b soft" x="120" y="126" width="76" height="40" rx="5" /><text class="mid" x="158" y="151">15</text>
+        <rect class="tone-a soft" x="200" y="126" width="76" height="40" rx="5" /><text class="mid" x="238" y="151">20</text>
+        <rect class="tone-a soft" x="280" y="126" width="76" height="40" rx="5" /><text class="mid" x="318" y="151">30</text>
+        <rect class="tone-a soft" x="360" y="126" width="76" height="40" rx="5" /><text class="mid" x="398" y="151">40</text>
+        <text class="mid" x="158" y="188">④ 빈자리에 넣기</text>
+      </svg>
+      <figcaption>인덱스 1에 15를 넣을 때. 맨 끝의 40부터 민다</figcaption>
+    </figure>
+
     <table>
       <thead>
         <tr><th>추가 위치</th><th>위치 찾기</th><th>밀기</th><th>합계</th></tr>
       </thead>
       <tbody>
-        <tr><td>맨 앞</td><td><code>O(1)</code></td><td>전부 이동 <code>O(n)</code></td><td><code>O(n)</code></td></tr>
-        <tr><td>중간</td><td><code>O(1)</code></td><td>평균 절반 이동 <code>O(n/2)</code></td><td><code>O(n)</code></td></tr>
-        <tr><td>맨 끝</td><td><code>O(1)</code></td><td>이동 없음</td><td><code>O(1)</code></td></tr>
+        <tr><th scope="row">맨 앞</th><td><code>O(1)</code></td><td>전부 이동 <code>O(n)</code></td><td><code>O(n)</code></td></tr>
+        <tr><th scope="row">중간</th><td><code>O(1)</code></td><td>평균 절반 이동 <code>O(n/2)</code></td><td><code>O(n)</code></td></tr>
+        <tr><th scope="row">맨 끝</th><td><code>O(1)</code></td><td>이동 없음</td><td><code>O(1)</code></td></tr>
       </tbody>
     </table>
     <pre><code>private static void addAtIndex(int[] arr, int index, int newValue) {
@@ -121,6 +146,33 @@ private void grow() {
       <li><strong>왜 2배?</strong> 1칸씩 늘리면 복사가 너무 자주 일어나고, 너무 크게 늘리면 메모리가 낭비된다 → 그 사이의 균형. 자바의 <code>ArrayList</code>는 약 50%씩 늘린다.</li>
       <li>사용하는 쪽은 내부 사정을 몰라도 그냥 넣으면 된다 — 이게 추상화의 편리함이다.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 180" role="img" aria-label="elementData가 가리키던 길이 5의 옛 배열에서 길이 10의 새 배열로 값을 복사한 뒤, 참조를 새 배열로 바꾸는 과정">
+        <text class="muted" x="130" y="18">옛 배열 (길이 5) — GC 대상</text>
+        <rect class="frame" x="130" y="28" width="32" height="34" rx="4" /><text class="muted mid" x="146" y="50">1</text>
+        <rect class="frame" x="164" y="28" width="32" height="34" rx="4" /><text class="muted mid" x="180" y="50">2</text>
+        <rect class="frame" x="198" y="28" width="32" height="34" rx="4" /><text class="muted mid" x="214" y="50">3</text>
+        <rect class="frame" x="232" y="28" width="32" height="34" rx="4" /><text class="muted mid" x="248" y="50">4</text>
+        <rect class="frame" x="266" y="28" width="32" height="34" rx="4" /><text class="muted mid" x="282" y="50">5</text>
+        <rect class="tone-a soft" x="130" y="118" width="32" height="34" rx="4" /><text class="mid" x="146" y="140">1</text>
+        <rect class="tone-a soft" x="164" y="118" width="32" height="34" rx="4" /><text class="mid" x="180" y="140">2</text>
+        <rect class="tone-a soft" x="198" y="118" width="32" height="34" rx="4" /><text class="mid" x="214" y="140">3</text>
+        <rect class="tone-a soft" x="232" y="118" width="32" height="34" rx="4" /><text class="mid" x="248" y="140">4</text>
+        <rect class="tone-a soft" x="266" y="118" width="32" height="34" rx="4" /><text class="mid" x="282" y="140">5</text>
+        <rect class="frame" x="300" y="118" width="32" height="34" rx="4" />
+        <rect class="frame" x="334" y="118" width="32" height="34" rx="4" />
+        <rect class="frame" x="368" y="118" width="32" height="34" rx="4" />
+        <rect class="frame" x="402" y="118" width="32" height="34" rx="4" />
+        <rect class="frame" x="436" y="118" width="32" height="34" rx="4" />
+        <text class="muted" x="130" y="172">새 배열 (길이 10)</text>
+        <path class="axis" d="M214 66 V113 M209 107 L214 114 L219 107" /><text x="226" y="95">① 값 복사</text>
+        <text class="title" x="0" y="95">elementData</text>
+        <path class="axis" stroke-dasharray="5 4" d="M40 78 V45 H124" />
+        <path class="axis" d="M40 102 V135 H124 M118 130 L125 135 L118 140" /><text x="50" y="128">② 참조</text>
+      </svg>
+      <figcaption>점선은 끊어진 참조. 새 배열을 만들어 옮겨 간다</figcaption>
+    </figure>
+
     <h3>V3 — 원하는 위치에 추가·삭제</h3>
     <pre><code>public void add(int index, Object e) {
     if (size == elementData.length) {
@@ -169,10 +221,10 @@ public Object remove(int index) {
         <tr><th>연산</th><th>빅오</th></tr>
       </thead>
       <tbody>
-        <tr><td>마지막에 추가·삭제</td><td><code>O(1)</code></td></tr>
-        <tr><td>앞·중간에 추가·삭제</td><td><code>O(n)</code></td></tr>
-        <tr><td>인덱스 조회</td><td><code>O(1)</code></td></tr>
-        <tr><td>값 검색</td><td><code>O(n)</code></td></tr>
+        <tr><th scope="row">마지막에 추가·삭제</th><td><code>O(1)</code></td></tr>
+        <tr><th scope="row">앞·중간에 추가·삭제</th><td><code>O(n)</code></td></tr>
+        <tr><th scope="row">인덱스 조회</th><td><code>O(1)</code></td></tr>
+        <tr><th scope="row">값 검색</th><td><code>O(n)</code></td></tr>
       </tbody>
     </table>
     <ul>

@@ -142,13 +142,13 @@ void configurationDeep(){
     AppConfig bean = ac.getBean(AppConfig.class);
 
     System.out.println("bean = " + bean.getClass());
-    //출력: bean = class hello.core.AppConfig$$EnhancerBySpringCGLIB$$bd479d70
+    //출력: bean = class hello.core.AppConfig$$SpringCGLIB$$0
 }</code></pre>
     <ul>
       <li>사실 <code>AnnotationConfigApplicationContext</code>에 파라미터로 넘긴 값은 스프링 빈으로 등록된다. 그래서 AppConfig도 스프링 빈이 된다.</li>
       <li>
         AppConfig 스프링 빈을 조회해서 클래스 정보를 출력해보면
-        <code>bean = class hello.core.AppConfig$$EnhancerBySpringCGLIB$$bd479d70</code>처럼 나온다 (순수한 클래스라면
+        <code>bean = class hello.core.AppConfig$$SpringCGLIB$$0</code>처럼 나온다 (순수한 클래스라면
         <code>class hello.core.AppConfig</code>로 출력되어야 함).
       </li>
       <li>

@@ -24,6 +24,18 @@
       Layer를 테스트할 때는 하위의 두 레이어를 Mocking 처리해서 정상 동작한다고 가정하고, 테스트하고자 하는 레이어에만
       집중해서 테스트한다.
     </p>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 232" role="img" aria-label="Persistence 테스트는 실제 Repository를, Business 테스트는 실제 Service와 Repository를, Presentation 테스트는 실제 Controller만 쓰고 하위 두 레이어는 Mock으로 대체하는 비교">
+        <text class="title mid" x="76" y="17">Persistence</text><text class="title mid" x="240" y="17">Business</text><text class="title mid" x="404" y="17">Presentation</text>
+        <text class="muted mid" x="76" y="39">테스트</text><text class="muted mid" x="240" y="39">테스트</text><text class="muted mid" x="404" y="39">테스트</text>
+        <rect class="tone-a" x="329" y="54" width="150" height="46" rx="6" /><text class="on-tone mid" x="404" y="82">Controller</text>
+        <rect class="tone-a" x="165" y="116" width="150" height="46" rx="6" /><text class="on-tone mid" x="240" y="144">Service</text>
+        <rect class="tone-a" x="1" y="178" width="150" height="46" rx="6" /><text class="on-tone mid" x="76" y="206">Repository</text>
+        <rect class="tone-a" x="165" y="178" width="150" height="46" rx="6" /><text class="on-tone mid" x="240" y="206">Repository</text>
+        <rect class="tone-b soft" x="329" y="116" width="150" height="108" rx="6" stroke-dasharray="5 4" /><text class="mid" x="404" y="164">하위 레이어는</text><text class="mid" x="404" y="187">Mock으로 대체</text>
+      </svg>
+      <figcaption>초록은 실제 객체, 점선은 가짜 객체다</figcaption>
+    </figure>
 
     <h3>MockMvc</h3>
     <p>
@@ -89,6 +101,17 @@ class ProductControllerTest {
         contentType은 JSON 타입을 헤더에 명시해준다.
       </p>
     </blockquote>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 196" role="img" aria-label="테스트의 request 객체를 ObjectMapper가 JSON으로 직렬화해 요청 본문에 담고, 컨트롤러에서는 JSON을 다시 request 객체로 역직렬화해 받는 흐름">
+        <text class="title mid" x="76" y="17">테스트</text><text class="title mid" x="404" y="17">컨트롤러</text>
+        <rect class="tone-a soft" x="1" y="30" width="150" height="46" rx="6" /><text class="mid" x="76" y="58">request 객체</text>
+        <rect class="tone-a soft" x="329" y="30" width="150" height="46" rx="6" /><text class="mid" x="404" y="58">request 객체</text>
+        <path class="axis" d="M76 80 V140 M70 132 L76 140 L82 132" /><text x="90" y="115">직렬화</text>
+        <path class="axis" d="M404 144 V82 M398 90 L404 82 L410 90" /><text x="328" y="115">역직렬화</text>
+        <rect class="tone-c soft" x="1" y="146" width="478" height="46" rx="6" /><text class="mid" x="240" y="174">HTTP 본문: JSON 문자열</text>
+      </svg>
+      <figcaption>직렬화는 <code>ObjectMapper</code>로 직접, 역직렬화는 스프링이 한다</figcaption>
+    </figure>
     <ul>
       <li>검증은 <code>.andExpect(MockMvcResultMatchers.status().isOk());</code>처럼 체이닝식으로 걸어서 확인한다.</li>
       <li><code>.andDo(MockMvcResultHandlers.print())</code>를 쓰면 자세한 로그를 찍어볼 수 있다.</li>

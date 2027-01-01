@@ -60,6 +60,16 @@ when(mailSendClient.sendEmail(anyString(), anyString(), anyString(), anyString()
       <li>Stubbing하지 않은 메서드는 기본값을 반환한다. → 숫자는 0, 객체는 null, 컬렉션은 빈 컬렉션</li>
       <li><code>verify()</code>: 가짜 객체의 메서드가 몇 번 호출됐는지 검증한다 (행위 검증).</li>
     </ul>
+    <table>
+      <thead>
+        <tr><th></th><th><code>@MockBean</code></th><th><code>@Mock</code> 조합</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">스프링</th><td>컨텍스트를 띄운다</td><td>띄우지 않는다</td></tr>
+        <tr><th scope="row">주입</th><td>가짜 객체가 빈으로 들어간다</td><td><code>@InjectMocks</code>가 만드는 객체에 넣어준다</td></tr>
+        <tr><th scope="row">쓰는 곳</th><td>스프링을 띄우는 테스트</td><td>주로 단위 테스트</td></tr>
+      </tbody>
+    </table>
     <pre><code>@ExtendWith(MockitoExtension.class)
 class MailServiceTest {
 

@@ -74,6 +74,19 @@
       <li>예외 케이스</li>
     </ul>
     <p>경계값이 존재하는 경우, <strong>경계값 테스트</strong>가 고려되어야 한다. → 범위(이상, 이하, 초과, 미만), 구간, 날짜 등</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 150" role="img" aria-label="가게 운영 시간 10:00부터 22:00까지의 시간선에서 경계인 9:59와 22:01은 예외 케이스, 10:00과 22:00은 해피 케이스로 테스트하는 그림">
+        <rect class="tone-a soft" x="130" y="44" width="220" height="44" rx="6" /><text class="mid" x="240" y="71">주문 가능</text>
+        <path class="axis" d="M1 88 H474 M466 82 L474 88 L466 94 M130 44 V98 M350 44 V98" />
+        <text class="title mid" x="130" y="32">10:00</text>
+        <text class="title mid" x="350" y="32">22:00</text>
+        <text class="mid" x="88" y="118">9:59</text><text class="muted mid" x="88" y="140">예외</text>
+        <text class="mid" x="154" y="118">10:00</text><text class="muted mid" x="154" y="140">해피</text>
+        <text class="mid" x="326" y="118">22:00</text><text class="muted mid" x="326" y="140">해피</text>
+        <text class="mid" x="392" y="118">22:01</text><text class="muted mid" x="392" y="140">예외</text>
+      </svg>
+      <figcaption>운영 시간 10:00~22:00의 경계값. 경계와 그 바로 바깥을 테스트한다</figcaption>
+    </figure>
 
     <h3>테스트하기 어려운 영역</h3>
     <ul>
@@ -88,6 +101,24 @@
       <li>테스트 시 <code>LocalDateTime.now</code>를 메소드 안에서 실행하면, 결국 테스트 코드가 시간대에 따라 성공/실패가 좌우된다 (untestable).</li>
       <li>→ 테스트 코드는 테스트하고자 하는 영역을 넣어주고, 실제 production code에는 <code>LocalDateTime.now</code>를 넣어준다.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 262" role="img" aria-label="createOrder 안에서 현재 시간을 구하면 실행 시각에 따라 테스트가 성공하거나 실패하지만, 시간을 파라미터로 받으면 운영 코드는 현재 시간을, 테스트는 정해둔 시간을 넣어 결과가 항상 같아지는 비교">
+        <text class="title" x="1" y="17">안에서 시간을 구하면 — 결과가 그때그때 다름</text>
+        <rect class="tone-b soft" x="1" y="30" width="200" height="82" rx="6" /><text class="mid" x="101" y="66">createOrder()</text><text class="muted mid" x="101" y="89">안에서 now() 호출</text>
+        <path class="axis" d="M205 62 L274 50 M265 45 L274 50 L267 58" />
+        <path class="axis" d="M205 80 L274 92 M267 84 L274 92 L265 97" />
+        <rect class="frame" x="279" y="30" width="200" height="36" rx="6" /><text class="mid" x="379" y="53">12시에 실행 → 성공</text>
+        <rect class="frame" x="279" y="76" width="200" height="36" rx="6" /><text class="mid" x="379" y="99">23시에 실행 → 실패</text>
+
+        <text class="title" x="1" y="161">밖에서 시간을 넣으면 — 결과가 항상 같음</text>
+        <rect class="frame" x="1" y="174" width="200" height="36" rx="6" /><text class="mid" x="101" y="197">운영: 현재 시간 now()</text>
+        <rect class="frame" x="1" y="220" width="200" height="36" rx="6" /><text class="mid" x="101" y="243">테스트: 정해둔 시간</text>
+        <path class="axis" d="M205 192 L274 206 M267 198 L274 206 L265 211" />
+        <path class="axis" d="M205 238 L274 224 M265 219 L274 224 L267 232" />
+        <rect class="tone-a" x="279" y="174" width="200" height="82" rx="6" /><text class="on-tone mid" x="379" y="220">createOrder(시간)</text>
+      </svg>
+      <figcaption>테스트하기 어려운 <code>LocalDateTime.now()</code>를 메서드 밖으로 밀어낸다</figcaption>
+    </figure>
   </main>
 
   <script src="sections.js"></script>

@@ -14,6 +14,20 @@
     <h1>6. Mockito와 Test Double</h1>
 
     <h2>Mockito로 Stubbing하기</h2>
+    <p><strong>Stubbing</strong>: 가짜 객체의 메서드가 호출되면 어떤 값을 돌려줄지 미리 정해두는 것.</p>
+    <ul>
+      <li>예) 하루 매출을 계산해서 메일로 보내는 기능을 테스트할 때마다 진짜 메일이 나가면 시간과 비용이 든다.</li>
+      <li>→ 메일을 보내는 <code>MailSendClient</code>만 가짜로 바꾸고, 매출 계산과 발송 기록 저장은 실제 객체로 검증한다.</li>
+    </ul>
+    <pre><code>@MockBean
+private MailSendClient mailSendClient;
+
+// 어떤 문자열이 들어와도 true를 반환한다
+when(mailSendClient.sendEmail(anyString(), anyString(), anyString(), anyString()))
+    .thenReturn(true);</code></pre>
+    <blockquote>
+      <p>메일 전송처럼 외부 네트워크를 타는 긴 작업에는 트랜잭션을 걸지 않는 것이 좋다.</p>
+    </blockquote>
 
     <h2>Test Double</h2>
     <ul>
@@ -39,6 +53,72 @@
 
     <h3><code>@Mock</code> + <code>@InjectMocks</code> 조합</h3>
     <p>스프링 컨텍스트가 필요하지 않은 곳에서 사용한다 (주로 단위 테스트).</p>
+    <ul>
+      <li><code>@Mock</code>: 가짜 객체를 만든다.</li>
+      <li><code>@InjectMocks</code>: 테스트할 객체를 만들면서 <code>@Mock</code> 객체들을 주입해준다.</li>
+      <li>테스트 클래스에 <code>@ExtendWith(MockitoExtension.class)</code>를 붙여야 동작한다.</li>
+      <li>Stubbing하지 않은 메서드는 기본값을 반환한다. → 숫자는 0, 객체는 null, 컬렉션은 빈 컬렉션</li>
+      <li><code>verify()</code>: 가짜 객체의 메서드가 몇 번 호출됐는지 검증한다 (행위 검증).</li>
+    </ul>
+    <pre><code>@ExtendWith(MockitoExtension.class)
+class MailServiceTest {
+
+    @Mock
+    private MailSendClient mailSendClient;
+
+    @Mock
+    private MailSendHistoryRepository mailSendHistoryRepository;
+
+    @InjectMocks
+    private MailService mailService;
+
+    @DisplayName("메일을 전송하면 발송 기록이 남는다.")
+    @Test
+    void sendMail() {
+        // given
+        when(mailSendClient.sendEmail(anyString(), anyString(), anyString(), anyString()))
+            .thenReturn(true);
+
+        // when
+        boolean result = mailService.sendMail("", "", "", "");
+
+        // then
+        assertThat(result).isTrue();
+        verify(mailSendHistoryRepository, times(1)).save(any(MailSendHistory.class));
+    }
+}</code></pre>
+
+    <h3><code>@Spy</code></h3>
+    <ul>
+      <li>실제 객체를 바탕으로 만든다. Stubbing한 메서드만 가짜로 동작하고, 나머지는 실제 코드가 실행된다.</li>
+      <li>한 객체에서 일부 기능만 가짜로 바꾸고 싶을 때 쓴다. <code>@Mock</code>보다 쓰는 일은 적다.</li>
+      <li><code>when()</code>으로 Stubbing하면 그 과정에서 실제 메서드가 호출된다. → <code>doReturn()</code>을 먼저 쓴다.</li>
+    </ul>
+    <pre><code>doReturn(true)
+    .when(mailSendClient)
+    .sendEmail(anyString(), anyString(), anyString(), anyString());</code></pre>
+
+    <h2>BDDMockito</h2>
+    <ul>
+      <li>Stubbing은 테스트를 준비하는 Given 단계인데, Mockito의 메서드 이름은 <code>when()</code>이라 어색하다.</li>
+      <li>BDDMockito는 Mockito를 감싸 이름만 BDD에 맞게 바꾼 것이다. 기능은 같다.</li>
+      <li><code>when().thenReturn()</code> → <code>given().willReturn()</code></li>
+    </ul>
+    <pre><code>// given
+given(mailSendClient.sendEmail(anyString(), anyString(), anyString(), anyString()))
+    .willReturn(true);</code></pre>
+
+    <h2>Classicist vs Mockist</h2>
+    <ul>
+      <li><strong>Mockist</strong>: 각 객체를 단위 테스트로 보장했으니, 나머지는 Mocking해서 빠르게 테스트하자.</li>
+      <li><strong>Classicist</strong>: 전부 Mocking하면 실제 객체들이 함께 동작할 때를 보장할 수 없다. 최대한 실제 객체로 테스트하자.</li>
+    </ul>
+    <p>강사는 Classicist에 가깝고, 꼭 필요할 때만 Mocking을 쓴다.</p>
+    <ul>
+      <li>A와 B를 따로 검증했어도, 합쳤을 때 A+B가 아니라 예상 못 한 C가 될 수 있다.</li>
+      <li>Stubbing이 운영 환경에서 일어날 일을 똑같이 재현했다고 장담할 수 없다. → 비용이 조금 더 들더라도 실제 객체로 통합 테스트를 하는 편이 낫다.</li>
+      <li><strong>Mocking이 필요한 경우</strong>: 메일 전송처럼 우리가 제어할 수 없는 외부 시스템과 연결되는 경계</li>
+    </ul>
   </main>
 
   <script src="sections.js"></script>

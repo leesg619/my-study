@@ -9,4 +9,5 @@ window.SECTIONS = [
   { id: "section-04", title: "4. Business Layer와 트랜잭션", href: "section-04.html" },
   { id: "section-05", title: "5. Presentation Layer 테스트", href: "section-05.html" },
   { id: "section-06", title: "6. Mockito와 Test Double", href: "section-06.html" },
+  { id: "section-07", title: "7. 더 나은 테스트를 작성하는 방법", href: "section-07.html" },
 ];

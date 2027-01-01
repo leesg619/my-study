@@ -194,6 +194,44 @@ MemberRepository m = new MemoryMemberRepository();  // 인터페이스만 (Membe
       </li>
       <li>참고: <a href="https://github.com/leesg619/my-study/tree/c6a1272cdc826e028e95e7ba1ba70718aad9e347" target="_blank" rel="noopener">Practice Commit Link</a></li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 298" role="img" aria-label="기존에는 OrderServiceImpl이 DiscountPolicy 인터페이스와 FixDiscountPolicy 구현 클래스에 모두 의존했지만, AppConfig가 구현 객체를 생성해 주입하면서 인터페이스에만 의존하게 된 비교">
+        <text class="title" x="1" y="17">기존 — 구현 클래스까지 직접 의존한다</text>
+        <rect class="frame" x="1" y="56" width="150" height="40" rx="6" /><text class="mid" x="76" y="81">OrderServiceImpl</text>
+        <rect class="tone-a soft" x="299" y="30" width="180" height="40" rx="6" /><text class="mid" x="389" y="55">DiscountPolicy</text>
+        <rect class="tone-b soft" x="299" y="82" width="180" height="40" rx="6" /><text class="mid" x="389" y="107">FixDiscountPolicy</text>
+        <path class="axis" d="M155 70 L294 51 M285 46 L294 51 L287 58" />
+        <path class="axis" d="M155 82 L294 101 M287 94 L294 101 L285 106" />
+
+        <text class="title" x="1" y="161">AppConfig 등장 — 인터페이스에만 의존한다</text>
+        <rect class="frame" x="1" y="174" width="150" height="40" rx="6" /><text class="mid" x="76" y="199">OrderServiceImpl</text>
+        <rect class="tone-a soft" x="299" y="174" width="180" height="40" rx="6" /><text class="mid" x="389" y="199">DiscountPolicy</text>
+        <path class="axis" d="M155 194 H294 M286 188 L294 194 L286 200" /><text class="muted mid" x="224" y="212">의존</text>
+        <rect class="tone-a" x="1" y="256" width="150" height="40" rx="6" /><text class="on-tone mid" x="76" y="281">AppConfig</text>
+        <rect class="tone-b soft" x="299" y="256" width="180" height="40" rx="6" /><text class="mid" x="389" y="281">FixDiscountPolicy</text>
+        <path class="axis" d="M155 276 H294 M286 270 L294 276 L286 282" /><text class="muted mid" x="224" y="267">생성</text>
+        <path class="axis" d="M76 252 V219 M70 227 L76 219 L82 227" /><text class="muted" x="90" y="240">주입</text>
+      </svg>
+      <figcaption>구현 객체를 고르고 연결하는 책임이 <code>AppConfig</code>로 옮겨 갔다</figcaption>
+    </figure>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 184" role="img" aria-label="할인 정책을 FixDiscountPolicy에서 RateDiscountPolicy로 바꿀 때 사용 영역의 OrderServiceImpl과 DiscountPolicy는 그대로이고 구성 영역의 AppConfig만 변경되는 구조">
+        <rect class="frame" x="1" y="1" width="232" height="182" rx="10" />
+        <text class="title" x="16" y="27">사용 영역 — 변경 없음</text>
+        <text class="muted" x="16" y="52">주문 서비스</text>
+        <rect class="tone-a soft" x="16" y="64" width="202" height="38" rx="6" /><text class="mid" x="117" y="88">OrderServiceImpl</text>
+        <path class="axis" d="M117 105 V127 M111 119 L117 127 L123 119" />
+        <rect class="tone-a soft" x="16" y="130" width="202" height="38" rx="6" /><text class="mid" x="117" y="154">DiscountPolicy</text>
+
+        <rect class="frame" x="247" y="1" width="232" height="182" rx="10" />
+        <text class="title" x="262" y="27">구성 영역 — 여기만 변경</text>
+        <text class="muted" x="262" y="52">AppConfig가 주입할 객체</text>
+        <rect class="axis" x="262" y="64" width="202" height="38" rx="6" stroke-dasharray="5 4" /><text class="muted mid" x="363" y="88">FixDiscountPolicy</text>
+        <path class="axis" d="M363 105 V127 M357 119 L363 127 L369 119" /><text class="muted" x="377" y="121">교체</text>
+        <rect class="tone-b soft" x="262" y="130" width="202" height="38" rx="6" /><text class="mid" x="363" y="154">RateDiscountPolicy</text>
+      </svg>
+      <figcaption>할인 정책을 바꿔도 사용 영역의 코드는 그대로다 (OCP)</figcaption>
+    </figure>
   </main>
 
   <script src="sections.js"></script>

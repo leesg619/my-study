@@ -96,6 +96,22 @@ void createOrder(){
     orderService.createOrder(1L, "itemA", 10000);
 }</code></pre>
     <p>반면 생성자 주입을 사용하면 위처럼 주입 데이터를 누락했을 때 컴파일 오류가 발생한다. 그리고 IDE에서 바로 어떤 값을 필수로 주입해야 하는지 알 수 있다.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 160" role="img" aria-label="의존관계를 빠뜨렸을 때 생성자 주입은 컴파일 단계에서 오류로 바로 발견되지만, 수정자 주입은 컴파일과 객체 생성을 통과하고 메서드를 실행할 때 NPE가 발생하는 비교">
+        <text class="title" x="1" y="17">생성자 주입 — 컴파일할 때 발견</text>
+        <rect class="tone-b" x="1" y="30" width="136" height="40" rx="6" /><text class="on-tone mid" x="69" y="55">컴파일 오류</text>
+        <rect class="axis" x="172" y="30" width="136" height="40" rx="6" stroke-dasharray="5 4" /><text class="muted mid" x="240" y="55">객체 생성</text>
+        <rect class="axis" x="343" y="30" width="136" height="40" rx="6" stroke-dasharray="5 4" /><text class="muted mid" x="411" y="55">메서드 실행</text>
+
+        <text class="title" x="1" y="105">수정자 주입 — 실행해야 발견</text>
+        <rect class="frame" x="1" y="118" width="136" height="40" rx="6" /><text class="mid" x="69" y="143">컴파일 통과</text>
+        <path class="axis" d="M141 138 H167 M159 132 L167 138 L159 144" />
+        <rect class="frame" x="172" y="118" width="136" height="40" rx="6" /><text class="mid" x="240" y="143">객체 생성</text>
+        <path class="axis" d="M312 138 H338 M330 132 L338 138 L330 144" />
+        <rect class="tone-b" x="343" y="118" width="136" height="40" rx="6" /><text class="on-tone mid" x="411" y="143">실행 중 NPE</text>
+      </svg>
+      <figcaption>순수한 자바 단위 테스트에서 의존관계를 빠뜨렸을 때 (점선은 도달하지 못하는 단계)</figcaption>
+    </figure>
 
     <h3>final 키워드</h3>
     <ul>

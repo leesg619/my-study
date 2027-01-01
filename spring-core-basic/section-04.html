@@ -20,6 +20,32 @@
       <li>고객 트래픽이 초당 100이 나오면 초당 100개 객체가 생성되고 소멸된다! 메모리 낭비가 심하다.</li>
       <li>해결 방안은 해당 객체가 딱 1개만 생성되고, 공유하도록 설계하면 된다. 싱글톤 패턴이다.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 184" role="img" aria-label="순수한 DI 컨테이너는 요청 세 개마다 객체를 하나씩 새로 만들지만, 싱글톤은 요청 세 개가 이미 만들어진 객체 하나를 공유하는 비교">
+        <rect class="frame" x="1" y="1" width="232" height="182" rx="10" />
+        <text class="title" x="16" y="27">요청마다 새로 생성</text>
+        <rect class="frame" x="16" y="42" width="76" height="36" rx="6" /><text class="mid" x="54" y="65">요청 1</text>
+        <rect class="frame" x="16" y="87" width="76" height="36" rx="6" /><text class="mid" x="54" y="110">요청 2</text>
+        <rect class="frame" x="16" y="132" width="76" height="36" rx="6" /><text class="mid" x="54" y="155">요청 3</text>
+        <rect class="tone-b soft" x="142" y="42" width="76" height="36" rx="6" /><text class="mid" x="180" y="65">객체 1</text>
+        <rect class="tone-b soft" x="142" y="87" width="76" height="36" rx="6" /><text class="mid" x="180" y="110">객체 2</text>
+        <rect class="tone-b soft" x="142" y="132" width="76" height="36" rx="6" /><text class="mid" x="180" y="155">객체 3</text>
+        <path class="axis" d="M96 60 H137 M129 54 L137 60 L129 66" />
+        <path class="axis" d="M96 105 H137 M129 99 L137 105 L129 111" />
+        <path class="axis" d="M96 150 H137 M129 144 L137 150 L129 156" />
+
+        <rect class="frame" x="247" y="1" width="232" height="182" rx="10" />
+        <text class="title" x="262" y="27">싱글톤 — 하나를 공유</text>
+        <rect class="frame" x="262" y="42" width="76" height="36" rx="6" /><text class="mid" x="300" y="65">요청 1</text>
+        <rect class="frame" x="262" y="87" width="76" height="36" rx="6" /><text class="mid" x="300" y="110">요청 2</text>
+        <rect class="frame" x="262" y="132" width="76" height="36" rx="6" /><text class="mid" x="300" y="155">요청 3</text>
+        <rect class="tone-a" x="388" y="81" width="76" height="48" rx="6" /><text class="on-tone mid" x="426" y="110">객체</text>
+        <path class="axis" d="M342 60 L383 91 M373 91 L383 91 L380 81" />
+        <path class="axis" d="M342 105 H383 M375 99 L383 105 L375 111" />
+        <path class="axis" d="M342 150 L383 119 M380 129 L383 119 L373 119" />
+      </svg>
+      <figcaption>요청이 늘어도 싱글톤은 객체를 더 만들지 않는다</figcaption>
+    </figure>
     <h3>싱글톤 패턴</h3>
     <ul>
       <li>클래스의 인스턴스가 딱 1개만 생성되는 것을 보장한다.</li>
@@ -73,6 +99,22 @@
         <a href="https://github.com/leesg619/my-study/commit/cba0364ed034abe72443211c3db75b240659e2c2" target="_blank" rel="noopener">StatefulService, StatefulServiceTest</a>
       </li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 200" role="img" aria-label="사용자 A가 싱글톤 객체의 필드에 값을 저장한 뒤 사용자 B가 같은 필드를 덮어쓰면, 사용자 A가 다시 읽을 때 B의 값을 받게 되는 순서">
+        <text class="title" x="1" y="17">사용자</text>
+        <text class="title" x="289" y="17">싱글톤 객체의 필드</text>
+        <rect class="tone-a soft" x="1" y="30" width="130" height="44" rx="6" /><text class="mid" x="66" y="57">① 사용자 A</text>
+        <path class="axis" d="M135 52 H284 M276 46 L284 52 L276 58" /><text class="muted mid" x="210" y="44">저장</text>
+        <rect class="tone-a soft" x="289" y="30" width="190" height="44" rx="6" /><text class="mid" x="384" y="57">A의 값</text>
+        <rect class="tone-b soft" x="1" y="92" width="130" height="44" rx="6" /><text class="mid" x="66" y="119">② 사용자 B</text>
+        <path class="axis" d="M135 114 H284 M276 108 L284 114 L276 120" /><text class="muted mid" x="210" y="106">덮어쓰기</text>
+        <rect class="tone-b soft" x="289" y="92" width="190" height="44" rx="6" /><text class="mid" x="384" y="119">B의 값</text>
+        <rect class="tone-a soft" x="1" y="154" width="130" height="44" rx="6" /><text class="mid" x="66" y="181">③ 사용자 A</text>
+        <path class="axis" d="M284 176 H136 M144 170 L136 176 L144 182" /><text class="muted mid" x="210" y="168">읽기</text>
+        <rect class="tone-b soft" x="289" y="154" width="190" height="44" rx="6" /><text class="mid" x="384" y="181">B의 값</text>
+      </svg>
+      <figcaption>A는 자기가 저장한 값을 기대했지만 B의 값을 받는다</figcaption>
+    </figure>
 
     <h2><code>@Configuration</code>과 싱글톤</h2>
     <p>
@@ -120,6 +162,18 @@ void configurationDeep(){
       <li><code>@Bean</code>이 붙은 메서드마다 이미 스프링 빈이 존재하면 존재하는 빈을 반환하고, 스프링 빈이 없으면 생성해서 스프링 빈으로 등록하고 반환하는 코드가 동적으로 만들어진다. 그 덕분에 싱글톤이 보장되는 것이다.</li>
       <li>참고: <code>AppConfig@CGLIB</code>는 <code>AppConfig</code>의 자식 타입이므로, <code>AppConfig</code> 타입으로 조회할 수 있다.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 218" role="img" aria-label="@Bean 메서드를 호출하면 스프링 빈이 이미 있는지 확인해서, 있으면 기존 빈을 반환하고 없으면 생성해서 스프링 빈으로 등록한 뒤 반환하는 흐름">
+        <rect class="frame" x="130" y="1" width="220" height="40" rx="6" /><text class="mid" x="240" y="26">memberRepository() 호출</text>
+        <path class="axis" d="M240 44 V68 M234 60 L240 68 L246 60" />
+        <rect class="tone-a" x="130" y="72" width="220" height="40" rx="6" /><text class="on-tone mid" x="240" y="97">이미 스프링 빈이 있나?</text>
+        <path class="axis" d="M240 113 V130 H114 V155 M108 147 L114 155 L120 147" /><text class="muted" x="72" y="149">있다</text>
+        <path class="axis" d="M240 130 H366 V155 M360 147 L366 155 L372 147" /><text class="muted" x="378" y="149">없다</text>
+        <rect class="tone-a soft" x="1" y="159" width="226" height="56" rx="6" /><text class="mid" x="114" y="192">있는 빈을 반환</text>
+        <rect class="tone-b soft" x="253" y="159" width="226" height="56" rx="6" /><text class="mid" x="366" y="182">생성해서 빈으로 등록</text><text class="mid" x="366" y="204">그다음 반환</text>
+      </svg>
+      <figcaption>그래서 여러 번 호출해도 <code>memberRepository</code> 빈은 하나다</figcaption>
+    </figure>
 
     <h3><code>@Configuration</code>을 적용하지 않고, <code>@Bean</code>만 적용하면 어떻게 될까?</h3>
     <ul>

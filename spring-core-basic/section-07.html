@@ -43,6 +43,20 @@
       <li>타입 매칭</li>
       <li>타입 매칭의 결과가 2개 이상일 때 필드 명, 파라미터 명으로 빈 이름 매칭</li>
     </ol>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 226" role="img" aria-label="@Autowired가 먼저 타입으로 빈을 찾아 하나면 바로 주입하고, 2개 이상이면 필드 명이나 파라미터 명과 같은 이름의 빈을 찾아 주입하며, 못 찾으면 NoUniqueBeanDefinitionException이 발생하는 흐름">
+        <rect class="tone-a soft" x="1" y="1" width="272" height="48" rx="6" /><text class="mid" x="137" y="30">① 타입으로 찾기</text>
+        <path class="axis" d="M277 25 H360 M352 19 L360 25 L352 31" /><text class="muted mid" x="316" y="17">1개</text>
+        <rect class="tone-a" x="365" y="1" width="114" height="48" rx="6" /><text class="on-tone mid" x="422" y="30">주입</text>
+        <path class="axis" d="M137 52 V84 M131 76 L137 84 L143 76" /><text class="muted" x="151" y="73">2개 이상</text>
+        <rect class="tone-a soft" x="1" y="88" width="272" height="48" rx="6" /><text class="mid" x="137" y="117">② 필드 명, 파라미터 명으로 찾기</text>
+        <path class="axis" d="M277 112 H360 M352 106 L360 112 L352 118" /><text class="muted mid" x="316" y="104">찾음</text>
+        <rect class="tone-a" x="365" y="88" width="114" height="48" rx="6" /><text class="on-tone mid" x="422" y="117">주입</text>
+        <path class="axis" d="M137 139 V171 M131 163 L137 171 L143 163" /><text class="muted" x="151" y="160">같은 이름이 없음</text>
+        <rect class="tone-b soft" x="1" y="175" width="272" height="48" rx="6" /><text class="mid" x="137" y="204">NoUniqueBeanDefinitionException</text>
+      </svg>
+      <figcaption>이름은 타입으로 찾은 빈이 여러 개일 때만 본다</figcaption>
+    </figure>
 
     <h2>2. <code>@Qualifier</code> 사용</h2>
     <p><code>@Qualifier</code>는 추가 구분자를 붙여주는 방법이다. 주입 시 추가적인 방법을 제공하는 것이지 빈 이름을 변경하는 것은 아니다.</p>
@@ -103,6 +117,17 @@ public class FixDiscountPolicy implements DiscountPolicy {
       <code>@Qualifier</code>를 지정해서 명시적으로 획득하는 방식으로 사용하면 코드를 깔끔하게 유지할 수 있다. 물론
       이때 메인 데이터베이스의 스프링 빈을 등록할 때 <code>@Qualifier</code>를 지정해주는 것은 상관없다.
     </p>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 148" role="img" aria-label="애노테이션 지정 없이 주입받으면 @Primary가 붙은 메인 DB 커넥션 빈을, @Qualifier를 지정해 주입받으면 서브 DB 커넥션 빈을 얻는 비교">
+        <rect class="frame" x="1" y="1" width="190" height="62" rx="6" /><text class="mid" x="96" y="26">자주 쓰는 곳</text><text class="muted mid" x="96" y="49">지정 없이 주입</text>
+        <path class="axis" d="M195 32 H274 M266 26 L274 32 L266 38" />
+        <rect class="tone-a soft" x="279" y="1" width="200" height="62" rx="6" /><text class="mid" x="379" y="26">메인 DB 커넥션 빈</text><text class="title mid" x="379" y="49">@Primary</text>
+        <rect class="frame" x="1" y="84" width="190" height="62" rx="6" /><text class="mid" x="96" y="109">가끔 쓰는 곳</text><text class="title mid" x="96" y="132">@Qualifier 지정</text>
+        <path class="axis" d="M195 115 H274 M266 109 L274 115 L266 121" />
+        <rect class="tone-b soft" x="279" y="84" width="200" height="62" rx="6" /><text class="mid" x="379" y="120">서브 DB 커넥션 빈</text>
+      </svg>
+      <figcaption>대부분의 코드는 그대로 두고, 서브 DB가 필요한 곳에만 표시한다</figcaption>
+    </figure>
     <h3>우선순위</h3>
     <p>
       <code>@Primary</code>는 기본값처럼 동작하는 것이고, <code>@Qualifier</code>는 매우 상세하게 동작한다. 이런

@@ -54,6 +54,22 @@
       <li><strong>DI</strong>를 사용하면 클라이언트 코드를 변경하지 않고, 클라이언트가 호출하는 대상의 타입 인스턴스를 변경할 수 있다.</li>
       <li><strong>DI를 사용하면 정적인 클래스 의존관계를 변경하지 않고, 동적인 객체 인스턴스 의존관계를 쉽게 변경할 수 있다.</strong></li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 226" role="img" aria-label="정적인 클래스 의존관계는 OrderServiceImpl에서 DiscountPolicy로 고정되어 있고, 동적인 객체 의존관계는 실행 시점에 주입하는 구현 객체 A를 B로 바꿀 수 있는 비교">
+        <text class="title" x="1" y="17">정적인 클래스 의존관계 — 그대로</text>
+        <rect class="frame" x="1" y="30" width="180" height="40" rx="6" /><text class="mid" x="91" y="55">OrderServiceImpl</text>
+        <path class="axis" d="M185 50 H284 M276 44 L284 50 L276 56" />
+        <rect class="frame" x="289" y="30" width="190" height="40" rx="6" /><text class="mid" x="384" y="55">DiscountPolicy</text>
+
+        <text class="title" x="1" y="111">동적인 객체 의존관계 — 실행할 때 연결</text>
+        <rect class="tone-a soft" x="1" y="152" width="180" height="40" rx="6" /><text class="mid" x="91" y="177">OrderServiceImpl 객체</text>
+        <rect class="tone-a soft" x="289" y="126" width="190" height="40" rx="6" /><text class="mid" x="384" y="151">구현 객체 A</text>
+        <path class="axis" d="M185 166 L284 148 M275 143 L284 148 L277 155" />
+        <rect class="tone-b soft" x="289" y="180" width="190" height="40" rx="6" /><text class="mid" x="384" y="205">구현 객체 B로 교체</text>
+        <path class="axis" d="M185 178 L284 198" stroke-dasharray="5 4" /><path class="axis" d="M277 190 L284 198 L275 202" />
+      </svg>
+      <figcaption>외부에서 다른 구현 객체를 주입하면 위쪽 코드는 그대로 두고 아래쪽 연결만 바뀐다</figcaption>
+    </figure>
 
     <h3>IoC 컨테이너, DI 컨테이너</h3>
     <ul>
@@ -78,6 +94,26 @@
       </li>
       <li>스프링 빈은 <code>@Bean</code>이 붙은 메서드의 명을 스프링 빈의 이름으로 사용한다.</li>
     </ul>
+    <figure class="diagram">
+      <svg viewBox="0 0 480 176" role="img" aria-label="스프링 컨테이너가 AppConfig의 @Bean 메서드 memberService()와 orderService()를 호출해, 메서드 이름을 빈 이름으로 삼아 반환된 객체를 스프링 빈으로 등록하는 과정">
+        <rect class="frame" x="1" y="1" width="170" height="174" rx="10" />
+        <text class="title" x="15" y="27">AppConfig</text>
+        <text class="muted" x="15" y="56">@Bean 메서드</text>
+        <rect class="tone-b soft" x="15" y="68" width="142" height="40" rx="6" /><text class="mid" x="86" y="93">memberService()</text>
+        <rect class="tone-b soft" x="15" y="120" width="142" height="40" rx="6" /><text class="mid" x="86" y="145">orderService()</text>
+
+        <rect class="frame" x="223" y="1" width="256" height="174" rx="10" />
+        <text class="title" x="237" y="27">스프링 컨테이너</text>
+        <text class="muted" x="237" y="56">빈 이름</text><text class="muted" x="371" y="56">빈 객체</text>
+        <rect class="tone-a soft" x="237" y="68" width="124" height="40" rx="6" /><text class="mid" x="299" y="93">memberService</text>
+        <rect class="tone-a" x="371" y="68" width="94" height="40" rx="6" /><text class="on-tone mid" x="418" y="93">반환 객체</text>
+        <rect class="tone-a soft" x="237" y="120" width="124" height="40" rx="6" /><text class="mid" x="299" y="145">orderService</text>
+        <rect class="tone-a" x="371" y="120" width="94" height="40" rx="6" /><text class="on-tone mid" x="418" y="145">반환 객체</text>
+        <path class="axis" d="M161 88 H232 M224 82 L232 88 L224 94" /><text class="muted mid" x="197" y="77">등록</text>
+        <path class="axis" d="M161 140 H232 M224 134 L232 140 L224 146" />
+      </svg>
+      <figcaption>컨테이너가 <code>@Bean</code> 메서드를 호출하고, 메서드 이름을 빈 이름으로 등록한다</figcaption>
+    </figure>
 
     <h2>스프링 컨테이너 생성</h2>
     <p><code>ApplicationContext applicationContext = new AnnotationConfigApplicationContext(AppConfig.class);</code></p>

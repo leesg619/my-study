@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>섹션 8 - 김영한의 실전 데이터베이스 입문</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <div id="layout-root" data-current="section-08"></div>
+
+  <main class="content">
+    <p class="eyebrow">김영한의 실전 데이터베이스 입문</p>
+    <h1>8. 다음으로</h1>
+
+    <blockquote>
+      <p>인프런 김영한 강사님의 "김영한의 실전 데이터베이스 입문 - 모든 IT인을 위한 SQL 첫걸음(SQL부터 차근차근)" 강의를 듣고 정리한 학습 노트입니다. 강의 PDF를 그대로 옮긴 것이 아니라, 강의에서 설명한 흐름과 예시를 제 나름대로 재구성했습니다.</p>
+    </blockquote>
+
+    <h2>왜 DB를 깊게 배워야 하나</h2>
+    <ul>
+      <li>강의가 꼽는 백엔드 개발자 역량의 <strong>절반이 데이터베이스</strong>다.</li>
+      <li><strong>언어는 바꿔도 데이터는 못 버린다</strong>: PHP 같은 언어로 시작했다가 서비스가 커지면서 자바로 옮기는 회사는 많다. 그때 코드는 새로 짜도 데이터는 그대로 가져가야 하고, 정말 어려운 부분도 이쪽이다.</li>
+      <li><strong>장애 대부분이 DB에서 시작한다</strong>: 강사 경험으로는 실무 장애의 90%가 DB를 잘못 다뤄서 난다. 느린 쿼리 하나가 응답을 붙잡고 그 여파가 전체로 번지는 식이다. 마이크로서비스로 서버를 나눠도 DB가 느리면 마찬가지다.</li>
+    </ul>
+
+    <h2>주니어가 갖춰야 할 기본기</h2>
+    <ul>
+      <li>조인, 서브쿼리, <strong>인덱스</strong>는 "알면 좋은 것"이 아니라 실무에서 당연히 안다고 보는 기본기다.</li>
+      <li>인덱스를 제대로 못 쓰면 DB가 테이블 전체를 읽는다(풀 테이블 스캔) → 데이터가 쌓일수록 느려지다가 장애로 이어진다.</li>
+    </ul>
+
+    <h2>대용량 트래픽의 첫걸음은 DB를 제대로 쓰는 것</h2>
+    <ol>
+      <li>쿼리와 인덱스부터 손봐서 <strong>지금 DB의 성능을 끝까지</strong> 끌어낸다. 이때 쿼리 실행 계획(Execution Plan)을 본다.</li>
+      <li>그래도 부족하면 읽기 전용 <strong>복제 DB</strong>로 조회를 나눈다.</li>
+      <li>Redis 같은 외부 캐시는 <strong>마지막에</strong> 고려한다.</li>
+    </ol>
+
+    <h2>성장하는 방법</h2>
+    <ul>
+      <li><strong>이론 → 경험 → 나만의 기준</strong> 순서로 쌓는다. 이론 없이 경험만 쌓으면 기준이 생기지 않고, 이론만 있으면 체득되지 않는다.</li>
+      <li>이 과정은 <strong>주니어 때</strong> 깊게 파 둘수록 좋다.</li>
+      <li>시니어로 가는 길목은 <strong>설계</strong>다. 기본키를 무엇으로 정하느냐만으로도 이후의 코드량과 유연성이 크게 달라진다.</li>
+    </ul>
+
+    <h2>다음 순서</h2>
+    <ul>
+      <li><strong>DB 로드맵</strong>: 입문 → <strong>기본편</strong>(조인, 서브쿼리, 인덱스) → 설계 → 성능 최적화·고급 기능.</li>
+      <li><strong>백엔드 개발자라면</strong>: DB 기본편까지 듣고 스프링 로드맵의 DB 파트(스프링 DB, JPA)로 넘어가는 순서를 추천한다.</li>
+    </ul>
+  </main>
+
+  <script src="sections.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    initSectionPage({
+      rootPath: "../",
+      courseTitle: "김영한의 실전 데이터베이스 입문",
+      courseHome: "index.html",
+      currentId: "section-08",
+      sections: window.SECTIONS,
+    });
+    // Chapter 1 has no notes, so start the list number at 2 to match the titles.
+    document.querySelector(".toc-list").start = 2;
+  </script>
+</body>
+</html>

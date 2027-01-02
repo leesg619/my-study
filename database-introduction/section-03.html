@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>섹션 3 - 김영한의 실전 데이터베이스 입문</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <div id="layout-root" data-current="section-03"></div>
+
+  <main class="content">
+    <p class="eyebrow">김영한의 실전 데이터베이스 입문</p>
+    <h1>3. 데이터베이스 시작</h1>
+
+    <blockquote>
+      <p>인프런 김영한 강사님의 "김영한의 실전 데이터베이스 입문 - 모든 IT인을 위한 SQL 첫걸음(SQL부터 차근차근)" 강의를 듣고 정리한 학습 노트입니다. 강의 PDF를 그대로 옮긴 것이 아니라, 강의에서 설명한 흐름과 예시를 제 나름대로 재구성했습니다.</p>
+    </blockquote>
+
+    <h2>빠른 요약</h2>
+    <pre><code>CREATE DATABASE my_shop;      -- DB 생성
+USE my_shop;                  -- 작업할 DB 선택
+
+CREATE TABLE sample (
+    product_id   INT PRIMARY KEY,
+    name         VARCHAR(100),
+    price        INT,
+    release_date DATE
+);
+
+SHOW DATABASES;
+SHOW TABLES;
+DESC sample;                  -- 테이블 구조 확인
+
+INSERT INTO sample VALUES (1, '프리미엄 청바지', 59900, '2025-06-11');
+SELECT * FROM sample;
+UPDATE sample SET price = 40000 WHERE product_id = 1;
+DELETE FROM sample WHERE product_id = 1;
+
+DROP TABLE sample;
+DROP DATABASE my_shop;        -- 안의 테이블까지 전부 삭제</code></pre>
+
+    <h3>SQL은 선언적인 언어</h3>
+    <ul>
+      <li>"어떻게 찾을지"가 아니라 <strong>"무엇을 원하는지"</strong>만 적는다 → 찾는 방법은 DB가 정한다.</li>
+    </ul>
+    <table>
+      <thead>
+        <tr><th>분류</th><th>하는 일</th><th>명령</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">DDL</th><td>구조 정의</td><td><code>CREATE</code> <code>ALTER</code> <code>DROP</code></td></tr>
+        <tr><th scope="row">DML</th><td>데이터 조작</td><td><code>INSERT</code> <code>SELECT</code> <code>UPDATE</code> <code>DELETE</code></td></tr>
+        <tr><th scope="row">DCL</th><td>권한 제어</td><td><code>GRANT</code> <code>REVOKE</code></td></tr>
+        <tr><th scope="row">TCL</th><td>트랜잭션 제어</td><td><code>COMMIT</code> <code>ROLLBACK</code></td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>외우는 요령: DDL의 D는 <strong>Definition(정의)</strong>. 이것만 기억하면 DML은 자연히 조작 쪽이 된다.</li>
+    </ul>
+
+    <h3>제약 조건</h3>
+    <table>
+      <thead>
+        <tr><th>제약 조건</th><th>뜻</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row"><code>NOT NULL</code></th><td>값이 반드시 있어야 한다</td></tr>
+        <tr><th scope="row"><code>UNIQUE</code></th><td>중복 금지 (이메일, 사업자번호)</td></tr>
+        <tr><th scope="row"><code>PRIMARY KEY</code></th><td><code>NOT NULL</code> + <code>UNIQUE</code>, 테이블에 하나</td></tr>
+        <tr><th scope="row"><code>FOREIGN KEY</code></th><td>부모 테이블에 있는 값만 허용</td></tr>
+        <tr><th scope="row"><code>DEFAULT</code></th><td>값을 안 넣으면 기본값</td></tr>
+        <tr><th scope="row"><code>CHECK</code></th><td>조건을 만족하는 값만 허용</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><code>AUTO_INCREMENT</code>: 새 행마다 번호를 1씩 올려 자동으로 넣는 MySQL 옵션. 정수형 기본키에 주로 붙인다.</li>
+    </ul>
+
+    <h2>실무 팁</h2>
+
+    <h3>데이터 타입은 이렇게 고른다</h3>
+    <p>범위와 종류는 외우지 말고, 고르는 기준만 기억했다가 필요할 때 찾아본다.</p>
+    <table>
+      <thead>
+        <tr><th>데이터</th><th>기본 선택</th><th>이유</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">정수</th><td><code>INT</code></td><td>약 ±21억. 넘을 수 있으면 <code>BIGINT</code></td></tr>
+        <tr><th scope="row">정확한 소수</th><td><code>DECIMAL</code></td><td>금융 계산용. <code>FLOAT</code>·<code>DOUBLE</code>은 근사치라 오차가 난다</td></tr>
+        <tr><th scope="row">문자열</th><td><code>VARCHAR</code></td><td>실제 길이만큼만 공간을 쓴다</td></tr>
+        <tr><th scope="row">긴 글</th><td><code>TEXT</code></td><td>상품 설명, 게시글 본문</td></tr>
+        <tr><th scope="row">날짜만</th><td><code>DATE</code></td><td>생년월일</td></tr>
+        <tr><th scope="row">날짜+시간</th><td><code>DATETIME</code></td><td><code>TIMESTAMP</code>는 2038년까지만 저장된다</td></tr>
+      </tbody>
+    </table>
+
+    <h3>문자열은 고민되면 VARCHAR</h3>
+    <ul>
+      <li><code>CHAR(n)</code>은 짧은 값을 넣어도 항상 n글자만큼 공간을 차지한다. 성별 코드처럼 <strong>길이가 완전히 고정된 값</strong>에만 고려한다.</li>
+      <li>실무에서는 특별한 이유가 없으면 거의 전부 <code>VARCHAR</code>로 시작한다.</li>
+    </ul>
+
+    <h3>날짜+시간은 TIMESTAMP 말고 DATETIME</h3>
+    <ul>
+      <li><code>TIMESTAMP</code>는 값을 UTC로 바꿔 저장하고, 조회할 때 접속한 쪽의 타임존으로 다시 바꿔 준다. 편해 보이지만 자동 변환이 오히려 헷갈리는 원인이 된다.</li>
+      <li>결정적으로 <strong>1970~2038년</strong>만 저장할 수 있다 → 새로 만드는 시스템이라면 <code>DATETIME</code>.</li>
+    </ul>
+
+    <h3>ENUM, SET은 DB에서 잘 안 쓴다</h3>
+    <ul>
+      <li>정해진 값 중에서 고르게 하는 타입이지만, 실무에서는 이런 검증을 보통 <strong>애플리케이션</strong>에서 처리한다.</li>
+    </ul>
+
+    <h3>키워드는 대문자, 이름은 소문자 + 밑줄</h3>
+    <ul>
+      <li><code>SELECT</code> 같은 키워드는 대소문자를 구분하지 않는다. 하지만 <strong>테이블 이름은 서버 환경에 따라 구분할 수도 있다</strong> → 내 PC에서는 되던 쿼리가 서버에서 실패할 수 있다.</li>
+      <li>이름을 항상 <code>order_date</code>처럼 소문자와 밑줄로만 지으면 이 문제를 신경 쓸 일이 없다. 키워드를 대문자로 쓰면 둘이 눈에 바로 구분된다.</li>
+    </ul>
+
+    <h3>작은 습관 두 가지</h3>
+    <ul>
+      <li><code>USE</code>는 접속할 때마다 다시 해야 한다. 워크벤치를 껐다 켰는데 쿼리가 실패하면 이것부터 확인한다.</li>
+      <li>운영 DB에서 <code>DROP</code>은 되돌릴 수 없다 → 실행 전에 <strong>백업이 있는지, 대상이 맞는지</strong> 두 번 확인한다.</li>
+    </ul>
+  </main>
+
+  <script src="sections.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    initSectionPage({
+      rootPath: "../",
+      courseTitle: "김영한의 실전 데이터베이스 입문",
+      courseHome: "index.html",
+      currentId: "section-03",
+      sections: window.SECTIONS,
+    });
+    // Chapter 1 has no notes, so start the list number at 2 to match the titles.
+    document.querySelector(".toc-list").start = 2;
+  </script>
+</body>
+</html>

@@ -32,6 +32,12 @@ window.COURSES = [
     href: "java-advanced-1/index.html",
   },
   {
+    tag: "Database",
+    title: "김영한의 실전 데이터베이스 입문",
+    description: "인프런 김영한 강의. SQL 기본 문법은 짧게 요약하고, 강의 중간의 실무 팁을 중심으로 정리합니다.",
+    href: "database-introduction/index.html",
+  },
+  {
     tag: "Testing",
     title: "Practical Testing: 실용적인 테스트 가이드",
     description: "인프런 강의. 스프링 & JPA 기반 프로젝트의 단위/통합 테스트 작성법을 정리합니다.",

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>섹션 6 - 김영한의 실전 데이터베이스 입문</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <div id="layout-root" data-current="section-06"></div>
+
+  <main class="content">
+    <p class="eyebrow">김영한의 실전 데이터베이스 입문</p>
+    <h1>6. SQL - 데이터 가공</h1>
+
+    <blockquote>
+      <p>인프런 김영한 강사님의 "김영한의 실전 데이터베이스 입문 - 모든 IT인을 위한 SQL 첫걸음(SQL부터 차근차근)" 강의를 듣고 정리한 학습 노트입니다. 강의 PDF를 그대로 옮긴 것이 아니라, 강의에서 설명한 흐름과 예시를 제 나름대로 재구성했습니다.</p>
+    </blockquote>
+
+    <h2>빠른 요약</h2>
+    <pre><code>-- 산술 연산: + - * /
+SELECT name, price * stock_quantity AS total_stock_value FROM products;
+
+-- 문자열
+CONCAT(name, ' (', email, ')')          -- 이어 붙이기
+CONCAT_WS(' - ', name, email, address)  -- 사이마다 구분자를 넣어 붙이기
+UPPER(email), LOWER(email)
+
+-- NULL을 다른 값으로 바꾸기
+IFNULL(description, '상품 설명 없음')
+COALESCE(short_desc, long_desc, '설명 없음')   -- 처음으로 NULL이 아닌 값</code></pre>
+
+    <h2>실무 팁</h2>
+
+    <h3>함수는 외우지 않는다</h3>
+    <ul>
+      <li>강의에서 가장 여러 번 강조한 말이다. <strong>"이런 기능이 있었지"</strong>까지만 기억하고, 쓸 때 검색하거나 공식 문서·AI에서 찾는다.</li>
+      <li>필요하다 싶은 기능은 웬만하면 이미 있다 → 직접 만들기 전에 먼저 찾아본다.</li>
+    </ul>
+    <table>
+      <thead>
+        <tr><th>종류</th><th>이런 게 있다</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">문자열</th><td>부분 추출, 공백 제거, 위치 찾기, 자릿수 채우기(<code>LPAD</code>)</td></tr>
+        <tr><th scope="row">숫자</th><td>절댓값, 나머지, 올림·반올림</td></tr>
+        <tr><th scope="row">날짜</th><td>현재 시각, 형식 변환, 날짜 계산, 그 달의 마지막 날</td></tr>
+        <tr><th scope="row">조건·변환</th><td>타입 변환(<code>CAST</code>), 조건에 따른 값(<code>IF</code>)</td></tr>
+        <tr><th scope="row">윈도우</th><td><code>OVER</code> 절과 함께 쓰는 통계 (MySQL 8.0부터)</td></tr>
+        <tr><th scope="row">JSON</th><td>JSON 저장과 검색</td></tr>
+      </tbody>
+    </table>
+
+    <h3>표준 함수와 방언</h3>
+    <ul>
+      <li><strong>방언</strong>: DB마다 따로 제공하는 고유 문법과 함수. 편하고 강력하지만 DB를 바꾸면 그대로 못 쓸 수 있다.</li>
+      <li>같은 일을 하는 표준 함수가 있으면 <strong>표준을 먼저</strong> 고려한다 → <code>IFNULL</code> 대신 <code>COALESCE</code>.</li>
+      <li><code>COALESCE</code>는 표준인 데다 대안을 여러 개 늘어놓을 수 있다. 짧은 설명 → 긴 설명 → "설명 없음"처럼 차례로 찾는다. 전부 <code>NULL</code>이면 결과도 <code>NULL</code>이므로 마지막에는 확실한 기본값을 둔다.</li>
+    </ul>
+
+    <h3>한글 글자 수는 CHAR_LENGTH</h3>
+    <ul>
+      <li><code>LENGTH</code>는 <strong>바이트 수</strong>, <code>CHAR_LENGTH</code>는 <strong>글자 수</strong>다.</li>
+      <li>UTF-8에서 영어는 1바이트, 한글은 보통 3바이트 → <code>LENGTH('이순신')</code>은 9, <code>CHAR_LENGTH('이순신')</code>은 3.</li>
+      <li>영어로만 테스트하면 둘이 같아서 놓치기 쉽다.</li>
+    </ul>
+
+    <h3>계산한 컬럼에는 별칭</h3>
+    <ul>
+      <li>별칭이 없으면 <code>price * stock_quantity</code> 같은 식이 그대로 컬럼 이름이 된다 → 뜻이 드러나는 별칭을 붙인다.</li>
+    </ul>
+
+    <h3>화면에 NULL을 그대로 내보내지 않는다</h3>
+    <ul>
+      <li>빈칸이나 <code>null</code>이 그대로 보이면 사용자는 오류로 느낀다 → "상품 설명 없음"처럼 바꿔서 보여 준다.</li>
+    </ul>
+  </main>
+
+  <script src="sections.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    initSectionPage({
+      rootPath: "../",
+      courseTitle: "김영한의 실전 데이터베이스 입문",
+      courseHome: "index.html",
+      currentId: "section-06",
+      sections: window.SECTIONS,
+    });
+    // Chapter 1 has no notes, so start the list number at 2 to match the titles.
+    document.querySelector(".toc-list").start = 2;
+  </script>
+</body>
+</html>

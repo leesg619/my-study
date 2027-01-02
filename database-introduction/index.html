@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김영한의 실전 데이터베이스 입문 | My Study</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <div id="layout-root"></div>
+
+  <main class="content">
+    <p class="eyebrow">인프런 · 김영한</p>
+    <h1>실전 데이터베이스 입문</h1>
+    <p>쉬운 문법은 짧게 요약하고, 강의 중간에 나오는 실무 팁을 중심으로 정리한 노트입니다. 1장은 강의 소개와 설치라 노트가 없습니다.</p>
+
+    <h2>섹션 목록</h2>
+    <div id="section-list"></div>
+
+    <h2>복습 가이드</h2>
+    <p>나중에 다시 볼 때, 챕터마다 아래 순서로 한 바퀴.</p>
+    <ol>
+      <li><strong>PDF 강의자료</strong> — 해당 챕터 PDF</li>
+      <li><strong>정리 노트</strong> — 이 사이트의 해당 섹션 페이지</li>
+      <li><strong>정리 영상</strong> — 인프런에서 그 챕터의 마지막 "정리" 강의 하나</li>
+    </ol>
+    <p>한동안 쉬었다가 다시 시작할 땐 마지막 <a href="https://www.inflearn.com/courses/lecture?courseId=338210&amp;unitId=328712">"다음으로" 영상</a>(<a href="section-08.html">노트</a>)부터 — 강의 전체를 마무리하고 다음 방향을 잡아주는 영상이다.</p>
+    <details>
+      <summary>챕터별 노트 · 정리 영상 바로가기</summary>
+      <ul>
+        <li><a href="section-02.html">2. 데이터베이스 소개</a> · <a href="https://www.inflearn.com/courses/lecture?courseId=338210&amp;unitId=328665">정리 영상</a></li>
+        <li><a href="section-03.html">3. 데이터베이스 시작</a> · <a href="https://www.inflearn.com/courses/lecture?courseId=338210&amp;unitId=328670">정리 영상</a></li>
+        <li><a href="section-04.html">4. SQL - 데이터 관리</a> · <a href="https://www.inflearn.com/courses/lecture?courseId=338210&amp;unitId=328682">정리 영상</a></li>
+        <li><a href="section-05.html">5. SQL - 조회와 정렬</a> · <a href="https://www.inflearn.com/courses/lecture?courseId=338210&amp;unitId=328693">정리 영상</a></li>
+        <li><a href="section-06.html">6. SQL - 데이터 가공</a> · <a href="https://www.inflearn.com/courses/lecture?courseId=338210&amp;unitId=328700">정리 영상</a></li>
+        <li><a href="section-07.html">7. SQL - 집계와 그룹핑</a> · <a href="https://www.inflearn.com/courses/lecture?courseId=338210&amp;unitId=328710">정리 영상</a></li>
+      </ul>
+    </details>
+  </main>
+
+  <script src="sections.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script>
+    initCourseIndexPage({ rootPath: "../" });
+    renderSectionList("#section-list", window.SECTIONS);
+    // Chapter 1 has no notes, so start the list number at 2 to match the titles.
+    document.querySelector("#section-list ol").start = 2;
+  </script>
+</body>
+</html>

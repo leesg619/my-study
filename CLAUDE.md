@@ -41,6 +41,7 @@ This routine applies to every Inflearn course on the site:
 | `java-intermediate-1` | 김영한 | 333308 | yes | yes |
 | `java-intermediate-2` | 김영한 | 333482 | yes | yes |
 | `java-advanced-1` | 김영한 | 334352 | yes | yes |
+| `database-introduction` | 김영한 | 338210 | yes | yes |
 | `practical-test-guide` | 박우빈 | 329295 | no | yes |
 | `spring-introduction` | 김영한 | 325630 | no | **no** (moved from the old README) |
 | `spring-core-basic` | 김영한 | 325969 | no | **no** (moved from the old README) |
